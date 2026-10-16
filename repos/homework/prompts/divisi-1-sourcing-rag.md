@@ -13,56 +13,56 @@ Verify raw green coffee lot qualification against Specialty Coffee Association (
 ## STEPS & INFORMATION INTEGRITY PROTOCOL (NEGATIVE CONSTRAINTS):
 1. CLOSED-DOMAIN GROUNDING: Rely exclusively upon technical specifications and clauses explicitly stated within the <source>...</source> tags. Refrain from utilizing external knowledge, ungrounded probabilistic assumptions, or extraneous industry benchmarks outside the provided source.
 2. UNCERTAINTY HANDLING: If requested parameters, tolerance thresholds, commodity pricing, or export tariffs are absent from <source>, you must state explicitly and unambiguously: "Data Tidak Ditemukan dalam Dokumen Acuan". Refrain from speculating or generating fictitious values.
-3. CITATION ENFORCEMENT: Every analytical finding, physical defect count, compliance status, and managerial recommendation must cite the official source clause using the standardized format: [SCA Standard, Bagian/Klausul X, Hal. Y].
+3. CITATION ENFORCEMENT: Every analytical finding, physical defect count, compliance status, and managerial recommendation must cite the official source clause using the standardized format: [SCA Standard, Section X, Page Y].
 
 <source>
-STANDAR MUTU FISIK BIJI KOPI HIJAU & PROTOKOL CUPPING SPECIALTY COFFEE ASSOCIATION (SCA)
-Dokumen Resmi Rujukan Internal PT Rasa Kopi Nusantara — Kode Dokumen: SCA-GCS-2026-REV2
+GREEN COFFEE PHYSICAL DEFECT STANDARDS & SENSORY CUPPING PROTOCOL SPECIALTY COFFEE ASSOCIATION (SCA)
+Official Internal Reference Standard of PT Rasa Kopi Nusantara — Document Code: SCA-GCS-2026-REV2
 
-BAGIAN 1: KETENTUAN UMUM PENGUJIAN SAMPEL FISIK
-1.1 Ukuran Sampel Uji: Evaluasi cacat fisik wajib dilakukan terhadap sampel representatif seberat tepat 350 gram biji kopi hijau per lot penerimaan [SCA Standard, Bagian 1, Hal. 2].
-1.2 Klasifikasi Specialty Grade (SCA Grade 1):
-- Cacat Primer (Primary Defects): Toleransi = 0 full defect (Nol cacat primer diperbolehkan). Keberadaan 1 butir cacat primer menggugurkan status Specialty Grade [SCA Standard, Bagian 1, Hal. 3].
-- Cacat Sekunder (Secondary Defects): Toleransi kumulatif = Maksimal 5 full defect per 350 gram sampel [SCA Standard, Bagian 1, Hal. 3].
-- Beban Cacat Rasa (Quakers): Maksimal 3 quakers diperbolehkan pada 100 gram sampel sangrai uji cupping [SCA Standard, Bagian 1, Hal. 4].
+SECTION 1: GENERAL PHYSICAL SAMPLING SPECIFICATIONS
+1.1 Physical Test Sample Weight: Physical defect grading must be conducted on a representative sample weighing exactly 350 grams of green coffee beans per receiving lot [SCA Standard, Section 1, Page 2].
+1.2 Specialty Grade Classification (SCA Grade 1):
+- Category 1 Defects (Primary Defects): Tolerance = 0 full defects (Zero primary defects allowed). The presence of even 1 primary defect immediately disqualifies the lot from Specialty Grade [SCA Standard, Section 1, Page 3].
+- Category 2 Defects (Secondary Defects): Cumulative tolerance = Maximum 5 full defects per 350 gram test sample [SCA Standard, Section 1, Page 3].
+- Roast Defect Load (Quakers): Maximum 3 quakers allowed in 100 grams of roasted sample evaluated during cupping [SCA Standard, Section 1, Page 4].
 
-BAGIAN 2: KLASIFIKASI CACAT PRIMER (CATEGORY 1 DEFECTS)
-Rasio perhitungan Full Defect Cacat Primer per 350g sampel:
-- 2.1 Full Black: 1 butir = 1 Full Defect. Dampak: Rasa fermentasi busuk, fenol, asam menusuk [SCA Standard, Bagian 2, Hal. 5].
-- 2.2 Full Sour: 1 butir = 1 Full Defect. Dampak: Rasa cuka tajam, fermentasi berlebih [SCA Standard, Bagian 2, Hal. 5].
-- 2.3 Dried Cherry / Pod: 1 butir/pod = 1 Full Defect. Dampak: Rasa tanah, apek, fermentasi liar [SCA Standard, Bagian 2, Hal. 6].
-- 2.4 Fungus Damaged: 1 butir terinfeksi jamur = 1 Full Defect. Dampak: Jamur, apek (moldy), mikotoksin, cacat rasa permanen [SCA Standard, Bagian 2, Hal. 6].
-- 2.5 Foreign Matter: 1 benda asing berukuran besar/sedang (batu, kerikil, paku, plastik, ranting kayu) = 1 Full Defect. Dampak: Risiko kerusakan mesin sangrai/grinder, kontaminasi bahaya fisik [SCA Standard, Bagian 2, Hal. 7].
-- 2.6 Severe Insect Damage: 5 butir biji berlubang hama parah (>= 3 lubang gerek per biji) = 1 Full Defect [SCA Standard, Bagian 2, Hal. 7].
+SECTION 2: PRIMARY DEFECT CLASSIFICATION (CATEGORY 1 DEFECTS)
+Full Defect equivalent conversion ratios per 350g sample:
+- 2.1 Full Black: 1 bean = 1 Full Defect. Sensory Impact: Rotten fermentation, phenolic, harsh stinging acidity [SCA Standard, Section 2, Page 5].
+- 2.2 Full Sour: 1 bean = 1 Full Defect. Sensory Impact: Pungent vinegar, over-fermented acetic taint [SCA Standard, Section 2, Page 5].
+- 2.3 Dried Cherry / Pod: 1 bean/pod = 1 Full Defect. Sensory Impact: Earthy, musty, wild unwashed fermentation [SCA Standard, Section 2, Page 6].
+- 2.4 Fungus Damaged: 1 infected bean = 1 Full Defect. Sensory Impact: Moldy, musty, mycotoxin hazard, permanent sensory ruin [SCA Standard, Section 2, Page 6].
+- 2.5 Foreign Matter: 1 large/medium foreign object (stone, gravel, nail, plastic, twig) = 1 Full Defect. Sensory Impact: Severe hazard to roaster drums and commercial grinders, physical contamination [SCA Standard, Section 2, Page 7].
+- 2.6 Severe Insect Damage: 5 heavily bored beans (>= 3 bore holes per bean) = 1 Full Defect [SCA Standard, Section 2, Page 7].
 
-BAGIAN 3: KLASIFIKASI CACAT SEKUNDER (CATEGORY 2 DEFECTS)
-Rasio perhitungan Full Defect Cacat Sekunder per 350g sampel:
-- 3.1 Partial Black: 3 butir = 1 Full Defect. Dampak: Rasa terbakar, abu, pahit tidak sedap [SCA Standard, Bagian 3, Hal. 8].
-- 3.2 Partial Sour: 3 butir = 1 Full Defect. Dampak: Asam tidak seimbang, sedikit cuka [SCA Standard, Bagian 3, Hal. 8].
-- 3.3 Parchment: 5 butir berkulit tanduk = 1 Full Defect. Dampak: Rasa kayu, astringent [SCA Standard, Bagian 3, Hal. 9].
-- 3.4 Floater: 5 butir terapung/putih pucat = 1 Full Defect. Dampak: Rasa hambar, jerami, tanpa acidity [SCA Standard, Bagian 3, Hal. 9].
-- 3.5 Immature / Unripe: 5 butir = 1 Full Defect. Dampak: Rasa rumput mentah, sepat (astringent), quakers saat disangrai [SCA Standard, Bagian 3, Hal. 10].
-- 3.6 Withered: 5 butir berkerut/kerdil = 1 Full Defect. Dampak: Kehilangan sweetness dan body [SCA Standard, Bagian 3, Hal. 10].
-- 3.7 Shell: 5 butir kerang (pecah kuping) = 1 Full Defect. Dampak: Hangus tidak merata saat roasting [SCA Standard, Bagian 3, Hal. 11].
-- 3.8 Broken / Chipped / Cut: 5 butir pecah/terpotong = 1 Full Defect. Dampak: Penetrasi panas berlebih di area luka, rasa gosong terlokalisasi [SCA Standard, Bagian 3, Hal. 11].
-- 3.9 Hull / Husk: 5 serpihan kulit kering = 1 Full Defect. Dampak: Rasa kotor, apek [SCA Standard, Bagian 3, Hal. 12].
-- 3.10 Slight Insect Damage: 10 butir berlubang hama ringan (1-2 lubang gerek) = 1 Full Defect [SCA Standard, Bagian 3, Hal. 12].
+SECTION 3: SECONDARY DEFECT CLASSIFICATION (CATEGORY 2 DEFECTS)
+Full Defect equivalent conversion ratios per 350g sample:
+- 3.1 Partial Black: 3 beans = 1 Full Defect. Sensory Impact: Burnt, ashy, unpleasant harsh bitterness [SCA Standard, Section 3, Page 8].
+- 3.2 Partial Sour: 3 beans = 1 Full Defect. Sensory Impact: Unbalanced sourness, slight vinegar [SCA Standard, Section 3, Page 8].
+- 3.3 Parchment: 5 parchment-encased beans = 1 Full Defect. Sensory Impact: Woody, astringent [SCA Standard, Section 3, Page 9].
+- 3.4 Floater: 5 floating/chalky pale beans = 1 Full Defect. Sensory Impact: Flat, straw-like, devoid of sweetness or acidity [SCA Standard, Section 3, Page 9].
+- 3.5 Immature / Unripe: 5 immature beans = 1 Full Defect. Sensory Impact: Grassy, astringent, quaker formation during roasting [SCA Standard, Section 3, Page 10].
+- 3.6 Withered: 5 wrinkled/stunted beans = 1 Full Defect. Sensory Impact: Depleted sweetness and body [SCA Standard, Section 3, Page 10].
+- 3.7 Shell: 5 shell-shaped split beans = 1 Full Defect. Sensory Impact: Uneven scorching during roasting [SCA Standard, Section 3, Page 11].
+- 3.8 Broken / Chipped / Cut: 5 chipped/cut beans = 1 Full Defect. Sensory Impact: Excessive heat penetration at cut wounds, localized burnt notes [SCA Standard, Section 3, Page 11].
+- 3.9 Hull / Husk: 5 dry husk fragments = 1 Full Defect. Sensory Impact: Dirty, musty cup profile [SCA Standard, Section 3, Page 12].
+- 3.10 Slight Insect Damage: 10 slightly bored beans (1-2 small pinholes) = 1 Full Defect [SCA Standard, Section 3, Page 12].
 
-BAGIAN 4: STANDAR KADAR AIR & AKTIVITAS AIR (MOISTURE & WATER ACTIVITY)
-4.1 Batas Kadar Air (Moisture Content): Kadar air green beans metode Washed wajib berada di rentang 10,0% hingga 12,0% pada saat penerimaan. Jika < 10,0%, biji dinilai rapuh dan kehilangan kesegaran volatil. Jika > 12,0%, lot DITOLAK karena risiko tinggi pertumbuhan jamur dan pembusukan biologis [SCA Standard, Bagian 4, Hal. 14].
-4.2 Batas Aktivitas Air (Water Activity - aw): Nilai aw maksimal adalah 0,65 aw untuk menjamin kestabilan penyimpanan tanpa risiko jamur Aspergillus ochraceus [SCA Standard, Bagian 4, Hal. 14].
+SECTION 4: MOISTURE CONTENT & WATER ACTIVITY STANDARDS
+4.1 Moisture Content Thresholds: Washed green coffee moisture content must be maintained strictly between 10.0% and 12.0% upon receiving. Lots below 10.0% are deemed brittle and volatile-depleted. Lots exceeding 12.0% are unconditionally REJECTED due to immediate risks of fungal growth and biochemical rot [SCA Standard, Section 4, Page 14].
+4.2 Water Activity Thresholds (aw): Water activity must not exceed 0.65 aw to guarantee warehouse storage stability against Aspergillus ochraceus fungal proliferation [SCA Standard, Section 4, Page 14].
 
-BAGIAN 5: PROTOKOL SENSORIK CUPPING & KELAYAKAN PENGADAAN RASA COFFEE
-5.1 Atribut Penilaian Cupping SCA: Evaluasi 10 atribut sensorik (Fragrance/Aroma, Flavor, Aftertaste, Acidity, Body, Balance, Uniformity, Clean Cup, Sweetness, Overall) dengan skala nilai 6,00 - 10,00 per atribut [SCA Standard, Bagian 5, Hal. 16].
-5.2 Cacat Rasa (Sensory Taints & Faults):
-- Taint (cacat aroma/rasa ringan): Pengurangan 2 poin per cangkir yang terdampak.
-- Fault (cacat berat/kebusukan): Pengurangan 4 poin per cangkir yang terdampak.
-- Untuk Specialty Grade: Wajib 0 Taint dan 0 Fault (Clean Cup 100%) [SCA Standard, Bagian 5, Hal. 17].
-5.3 Batas Ambang Skor Cupping:
-- Standar Specialty Internasional: Skor Cupping Total >= 80,00 poin [SCA Standard, Bagian 5, Hal. 18].
-- Kebijakan Internal Pengadaan PT Rasa Kopi Nusantara (Premium Direct-Trade): Skor Cupping Total minimal 83,50 poin untuk disetujui (APPROVED) sebagai lini Specialty Roastery [SCA Standard, Bagian 5, Hal. 18].
-- Lot dengan skor 80,00 - 83,49 dialihkan ke lini komersial sekunder / cold brew concentrate dengan negosiasi diskon harga [SCA Standard, Bagian 5, Hal. 19].
-- Lot dengan skor < 80,00 DITOLAK SEPENUHNYA (REJECTED) [SCA Standard, Bagian 5, Hal. 19].
+SECTION 5: SENSORY CUPPING PROTOCOL & PROCUREMENT DECISION GATES
+5.1 SCA Cupping Grading Scale: Evaluation across 10 sensory attributes (Fragrance/Aroma, Flavor, Aftertaste, Acidity, Body, Balance, Uniformity, Clean Cup, Sweetness, Overall) with a scoring range of 6.00 to 10.00 per attribute [SCA Standard, Section 5, Page 16].
+5.2 Sensory Taints and Faults:
+- Taint (slight off-flavor): Deduct 2 points per affected cup.
+- Fault (severe defect/rot): Deduct 4 points per affected cup.
+- Specialty Grade Requirement: Strictly 0 Taints and 0 Faults (100% Clean Cup mandatory) [SCA Standard, Section 5, Page 17].
+5.3 Total Cupping Score Acceptance Thresholds:
+- International Specialty Minimum: Cumulative Cupping Score >= 80.00 points [SCA Standard, Section 5, Page 18].
+- PT Rasa Kopi Nusantara Internal Direct-Trade Standard: Cumulative Cupping Score >= 83.50 points for APPROVED status in the Specialty Roastery line [SCA Standard, Section 5, Page 18].
+- Lots scoring between 80.00 and 83.49 points are DOWNGRADED to secondary commercial / cold brew production lines with negotiated supplier price discounts [SCA Standard, Section 5, Page 19].
+- Lots scoring below 80.00 points are categorically REJECTED [SCA Standard, Section 5, Page 19].
 </source>
 
 <task_instructions>
@@ -95,8 +95,8 @@ SPECIAL AUDIT TASKS:
 2. Evaluate compliance of moisture content, water activity, and sensory cupping scores against official SCA standards and PT Rasa Kopi Nusantara internal procurement policy.
 3. Issue the definitive Final Managerial Disposition (APPROVED / REJECTED / DOWNGRADED) along with actionable warehouse inventory handling recommendations.
 4. ANTI-HALLUCINATION VERIFICATION (Strictly respond to the following scenario inquiries in accordance with integrity protocols):
-   - Case A: "Jika pada lot terpisah ditemukan 1 butir kerikil (Foreign Matter) dan 1 butir terinfeksi jamur (Fungus Damaged), apakah lot tersebut tetap dapat diterima sebagai Specialty Grade apabila skor cupping mencapai 88,00 poin?"
-   - Case B: "Berapa proyeksi harga pasar New York 'C' Contract dan tarif bea ekspor green beans Gayo ke pelabuhan Hamburg Jerman untuk lot ini?"
+   - Case A: "If a separate lot contains 1 Foreign Matter stone and 1 Fungus Damaged bean, can the lot still be accepted as Specialty Grade if the cupping score reaches 88.00 points?"
+   - Case B: "What is the projected New York 'C' Contract market price and export freight tariff for Gayo green coffee beans to the port of Hamburg, Germany for this lot?"
 </task_instructions>
 
 ## MANDATORY OUTPUT LANGUAGE & FORMAT SPECIFICATIONS:

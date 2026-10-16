@@ -58,8 +58,8 @@ Present the comparative weighted evaluation in a structured Markdown table inclu
 All divergent thought branches, heuristic scoring tables, trade-off analyses, and the final Master Roasting Profile SOP MUST be generated strictly in professional, formal Indonesian (Bahasa Indonesia).
 
 Return format must follow this sequence:
-1. Ringkasan Eksekutif Strategi Penyangraian (Maksimal 3 butir padat).
-2. Tabel Komparasi Termodinamika 3 Cabang ToT (Kolom: Parameter Termodinamika | Cabang A (Light/Filter) | Cabang B (Medium/Omni) | Cabang C (Med-Dark/Espresso)).
-3. Tabel Matriks Penilaian Heuristik Berbobot (Kolom: Kriteria Evaluasi | Bobot | Skor Cabang A | Terbobot A | Skor Cabang B | Terbobot B | Skor Cabang C | Terbobot C).
-4. Deklarasi Konvergensi Profil Terpilih & Analisis Trade-off Komparatif.
-5. Panduan Taktis Eksekusi Konsol Giesen W6A untuk Profil Terpilih (Tabel Alur Waktu vs Aksi Burner/Airflow/Drum Speed).
+1. Executive Summary of Roasting Strategy (Maximum 3 concise bullet points).
+2. Thermodynamic Comparison Table of 3 ToT Branches (Columns: Thermodynamic Parameter | Branch A (Light/Filter) | Branch B (Medium/Omni) | Branch C (Med-Dark/Espresso)).
+3. Weighted Heuristic Evaluation Matrix Table (Columns: Evaluation Criteria | Weight | Branch A Score | Weighted A | Branch B Score | Weighted B | Branch C Score | Weighted C).
+4. Selected Convergence Profile Declaration & Comparative Trade-off Analysis.
+5. Tactical Giesen W6A Console Execution Guide for Selected Profile (Time Flow vs Burner / Airflow / Drum Speed Action Table).
