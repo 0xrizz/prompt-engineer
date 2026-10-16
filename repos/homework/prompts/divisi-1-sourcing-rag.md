@@ -103,8 +103,8 @@ SPECIAL AUDIT TASKS:
 All analysis, defect counting tables, cupping evaluations, managerial decisions, and anti-hallucination verification responses MUST be written strictly in professional, formal Indonesian (Bahasa Indonesia) adhering to standard Indonesian specialty coffee terminology.
 
 Return format must be structured in GitHub-flavored Markdown tables and numbered sections:
-1. Ringkasan Eksekutif Kepatuhan Audit (Maksimal 3 butir poin ringkas).
-2. Tabel Audit Fisik & Defect Counting (Kolom: Jenis Cacat | Kategori Defect | Butir Temuan | Rasio Ekuivalen Dokumen | Total Full Defect | Toleransi SCA Grade 1 | Status Kepatuhan | Sitasi Acuan).
-3. Tabel Evaluasi Parameter Kadar Air & Cupping (Kolom: Parameter Uji | Hasil Lab | Ambang Batas Dokumen | Status Kepatuhan | Sitasi Acuan).
-4. Keputusan Manajerial Akhir & Rekomendasi Alur Produksi.
-5. Tanggapan Evaluasi Uji Anti-Halusinasi (Kasus A & Kasus B).
+1. Executive Summary of Quality Audit Compliance (Maximum 3 concise bullet points).
+2. Physical Audit & Defect Counting Table (Columns: Defect Type | Defect Category | Found Count | Document Equivalent Ratio | Total Full Defects | SCA Grade 1 Tolerance | Compliance Status | Citation Reference).
+3. Moisture Content & Cupping Evaluation Table (Columns: Test Parameter | Lab Result | Document Threshold | Compliance Status | Citation Reference).
+4. Final Managerial Disposition & Production Workflow Recommendations.
+5. Anti-Hallucination Evaluation Responses (Case A & Case B).
