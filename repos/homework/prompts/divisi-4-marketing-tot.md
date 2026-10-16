@@ -38,7 +38,7 @@ Present the comparative weighted evaluation in a structured Markdown table inclu
 ### STEP 3: INTEGRATED CAMPAIGN CONVERGENCE & CONTENT ARTIFACT PRODUCTION
 1. Strategic Convergence Synthesis: Synthesize how the distinct strengths of all 3 branches converge into a unified hybrid campaign (pairing Branch B and Branch A for retail B2C, while pairing Branch C and Branch B for commercial B2B).
 2. Artifact 1 (CALENDAR-MKT-OMN-004): 4-Week Omnichannel Content Calendar structured in a table:
-   - Columns: Minggu, Saluran (Instagram, TikTok, Email B2B, LinkedIn), Format Konten, Pesan Kunci / Hook, Target Segmen (B2C/B2B), Metrik KPI.
+   - Columns: Week, Channel (Instagram, TikTok, B2B Email, LinkedIn), Content Format, Key Message / Hook, Target Segment (B2C/B2B), KPI Metrics.
 3. Artifact 2 (BUNDLE-COPY-GAYO-004): Ready-to-Use Copywriting Bundle containing:
    - 60-Second TikTok/Reels Video Script for B2C (Scene breakdown: Visual Scene, Audio/Voiceover, Text on Screen, Duration in seconds, CTA).
    - B2B HoReCa Pitching Email (High-open subject line, persuasive body text with cup margin calculations, complimentary Sample Kit and Barista Calibration offer).
@@ -60,9 +60,9 @@ Present the comparative weighted evaluation in a structured Markdown table inclu
 All marketing strategies, narrative exploration branches, heuristic scoring tables, 4-week omnichannel calendars, and ready-to-use copywriting bundles MUST be composed strictly in professional, engaging Indonesian (Bahasa Indonesia) tailored to Indonesian specialty coffee culture and commercial cafe partnerships.
 
 Return format must follow this sequence:
-1. Ringkasan Eksekutif Strategi Kampanye Pemasaran (Maksimal 3 butir padat).
-2. Langkah 1: Eksplorasi Divergen 3 Cabang Narasi Kreatif (Cabang A: Storytelling Warisan Petani, Cabang B: Sains Fermentasi, Cabang C: Solusi Kemitraan Komersial B2B).
-3. Langkah 2: Tabel Matriks Evaluasi Heuristik Berbobot (Kolom: Kriteria Evaluasi | Bobot | Skor Cabang A | Terbobot A | Skor Cabang B | Terbobot B | Skor Cabang C | Terbobot C).
-4. Langkah 3: Konvergensi Strategi Kampanye Terpadu & Sintesis Lintas Saluran.
-5. Artefak 1 (CALENDAR-MKT-OMN-004): Tabel Kalender Konten Omnichannel 4 Minggu (Kolom: Minggu | Saluran | Format Konten | Pesan Kunci / Hook | Target Segmen | Metrik KPI).
-6. Artefak 2 (BUNDLE-COPY-GAYO-004): Bundel Copywriting Siap Pakai (Naskah Video Reels/TikTok 60 Detik, Template Email Penawaran B2B Kafe, dan Kartu Panduan Seduh Ritel).
+1. Executive Summary of Marketing Campaign Strategy (Maximum 3 concise points).
+2. Step 1: Divergent Exploration of 3 Creative Narrative Branches (Branch A: Farmer Heritage Storytelling, Branch B: Fermentation Science, Branch C: B2B Commercial Partnership Solutions).
+3. Step 2: Weighted Heuristic Evaluation Matrix Table (Columns: Evaluation Criterion | Weight | Branch A Score | Weighted A | Branch B Score | Weighted B | Branch C Score | Weighted C).
+4. Step 3: Integrated Campaign Strategy Convergence & Cross-Channel Synthesis.
+5. Artifact 1 (CALENDAR-MKT-OMN-004): 4-Week Omnichannel Content Calendar Table (Columns: Week | Channel | Content Format | Key Message / Hook | Target Segment | KPI Metrics).
+6. Artifact 2 (BUNDLE-COPY-GAYO-004): Ready-to-Use Copywriting Bundle (60-Second Reels/TikTok Video Script, B2B Cafe Pitching Email Template, and Retail Brewing Guide Card).

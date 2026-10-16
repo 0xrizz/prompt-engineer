@@ -13,62 +13,62 @@ Verify storage condition compliance, calculate resting window thresholds, audit 
 ## STEPS & INFORMATION INTEGRITY PROTOCOL (NEGATIVE CONSTRAINTS):
 1. CLOSED-DOMAIN GROUNDING: Rely exclusively upon technical specifications, tolerance thresholds, and operational clauses explicitly stated within the <source>...</source> tags. Refrain from importing external knowledge, ungrounded probabilistic assumptions, or extraneous industry practices outside the provided source documents.
 2. UNCERTAINTY HANDLING: If requested parameters, environmental conditions, equipment specifications, warehouse capacity, or questions are absent from <source>, you must state explicitly and unambiguously: "Data Tidak Ditemukan dalam Dokumen Acuan". Refrain from speculating or generating fictitious estimates.
-3. STRICT CITATION ENFORCEMENT: Every analytical finding, compliance status (PATUH / TIDAK PATUH), audit justification, and managerial disposition must cite the official source clause using the standardized format: [SOP Storage & Packaging, Bagian X, Hal. Y].
+3. STRICT CITATION ENFORCEMENT: Every analytical finding, compliance status (PATUH / TIDAK PATUH), audit justification, and managerial disposition must cite the official source clause using the standardized format: [SOP Storage & Packaging, Section X, Page Y].
 
 <source>
-STANDAR OPERASIONAL PROSEDUR PENYIMPANAN BIJI KOPI, KINETIKA DEGASSING, PENGEMASAN NITROGEN & ROTASI STOK
-Dokumen Resmi Rujukan Internal PT Rasa Kopi Nusantara — Kode Dokumen: SOP-REF-WHS-2026-REV3
+STANDARD OPERATING PROCEDURE FOR COFFEE BEAN STORAGE, DEGASSING KINETICS, NITROGEN PACKAGING & STOCK ROTATION
+Official Internal Reference Document of PT Rasa Kopi Nusantara — Document Code: SOP-REF-WHS-2026-REV3
 
-BAGIAN 1: STANDAR KONDISI FISIK LINGKUNGAN GUDANG PENYIMPANAN
-1.1 Gudang Penyimpanan Green Beans (Bahan Baku Mentah):
-- Suhu Ruang Terkontrol: Wajib berada pada rentang 18,0°C hingga 22,0°C secara kontinu [SOP Storage & Packaging, Bagian 1, Hal. 2].
-- Kelembapan Relatif (Relative Humidity - RH): Wajib berada pada rentang 55,0% hingga 65,0%. Jika RH > 65,0%, sistem dehumidifier wajib diaktifkan otomatis guna mencegah kondensasi dan proliferasi kapang penghasil mikotoksin (Aspergillus ochraceus). Jika RH < 55,0%, aktifkan ultrasonic misting guna mencegah penyusutan kadar air biji di bawah batas kritis 10,0% [SOP Storage & Packaging, Bagian 1, Hal. 2].
-- Sanitasi & Elevasi Palet: Green beans wajib disimpan dalam kemasan hermetik berpenghalang tinggi (GrainPro / Ultra-Hermetic inner liner) di dalam karung goni (jute bag). Seluruh karung wajib diletakkan di atas palet kayu/plastik dengan jarak elevasi minimal 15 cm dari permukaan lantai beton dan berjarak minimal 50 cm dari dinding bangunan untuk sirkulasi udara dan proteksi hama [SOP Storage & Packaging, Bagian 1, Hal. 3].
+SECTION 1: PHYSICAL ENVIRONMENTAL STANDARDS FOR STORAGE WAREHOUSES
+1.1 Green Bean Storage Warehouse (Raw Materials):
+- Controlled Room Temperature: Must remain continuously between 18.0°C and 22.0°C [SOP Storage & Packaging, Section 1, Page 2].
+- Relative Humidity (RH): Must be strictly maintained between 55.0% and 65.0%. If RH > 65.0%, automated dehumidifier systems must activate to prevent condensation and the proliferation of mycotoxin-producing molds (Aspergillus ochraceus). If RH < 55.0%, ultrasonic misting must activate to prevent green bean moisture loss below the critical 10.0% threshold [SOP Storage & Packaging, Section 1, Page 2].
+- Sanitation & Pallet Elevation: Green coffee must be stored in high-barrier hermetic liners (GrainPro / Ultra-Hermetic inner liner) inside jute burlap sacks. All sacks must be placed on wooden/plastic pallets with a minimum elevation clearance of 15 cm above concrete floor surfaces and at least 50 cm away from perimeter walls to facilitate air circulation and pest control [SOP Storage & Packaging, Section 1, Page 3].
 
-1.2 Gudang Penyimpanan Roasted Beans (Produk Jadi & Curah):
-- Suhu Ruang Terkontrol: Wajib berada pada rentang 20,0°C hingga 24,0°C [SOP Storage & Packaging, Bagian 1, Hal. 4].
-- Kelembapan Relatif (Relative Humidity - RH): Wajib dijaga ketat di bawah 50,0% (RH < 50,0%) guna mencegah penyerapan uap air oleh struktur pori biji sangrai yang sangat higroskopis [SOP Storage & Packaging, Bagian 1, Hal. 4].
-- Penyimpanan Curah Sementara (Bulk Resting Silo): Biji kopi sangrai yang belum dikemas wajib disimpan dalam tangki atau silo baja tahan karat food-grade SUS304 kedap udara yang dilengkapi katup ventilasi pengaman tekanan gas [SOP Storage & Packaging, Bagian 1, Hal. 4].
+1.2 Roasted Bean Storage Warehouse (Finished Goods & Bulk Inventory):
+- Controlled Room Temperature: Must be maintained strictly between 20.0°C and 24.0°C [SOP Storage & Packaging, Section 1, Page 4].
+- Relative Humidity (RH): Must be strictly kept below 50.0% (RH < 50.0%) to prevent moisture absorption by the highly hygroscopic porous structure of roasted beans [SOP Storage & Packaging, Section 1, Page 4].
+- Temporary Bulk Storage (Bulk Resting Silo): Unpackaged roasted coffee beans must be stored in airtight food-grade SUS304 stainless steel tanks or silos equipped with gas pressure relief safety valves [SOP Storage & Packaging, Section 1, Page 4].
 
-BAGIAN 2: KINETIKA DEGASSING GAS CO2 & PROTOKOL MASA RESTING
-2.1 Kinetika Pelepasan Gas Karbondioksida (CO2):
-- Biji kopi sangrai melepaskan gas CO2 dalam volume signifikan yaitu 2,0 hingga 5,0 mL gas per gram kopi selama 7 hingga 14 hari pertama pasca-penyangraian [SOP Storage & Packaging, Bagian 2, Hal. 6].
-- Dinamika Pelepasan: Sekitar 60,0% hingga 70,0% dari total akumulasi gas CO2 dilepaskan secara eksponensial dalam 72 jam pertama (Hari ke-1 hingga Hari ke-3) pasca-sangrai [SOP Storage & Packaging, Bagian 2, Hal. 6].
-- Risiko Tekanan Gas: Pengemasan biji kopi sangrai ke dalam wadah kedap tanpa ventilasi pelepasan gas dalam periode degassing aktif akan memicu fenomena penggelembungan kantong (bag ballooning) ekstrem dengan risiko robek atau meledak (package rupture), terutama saat transportasi udara atau distribusi antar-pulau dengan perbedaan tekanan barometrik [SOP Storage & Packaging, Bagian 2, Hal. 7].
+SECTION 2: CARBON DIOXIDE (CO2) DEGASSING KINETICS & RESTING PROTOCOL
+2.1 Carbon Dioxide (CO2) Desorption Kinetics:
+- Roasted coffee beans release significant volumes of CO2 gas, specifically 2.0 to 5.0 mL of gas per gram of coffee over the first 7 to 14 days post-roast [SOP Storage & Packaging, Section 2, Page 6].
+- Desorption Dynamics: Approximately 60.0% to 70.0% of cumulative CO2 gas desorption occurs exponentially within the first 72 hours (Day 1 through Day 3) post-roast [SOP Storage & Packaging, Section 2, Page 6].
+- Gas Pressure Hazard: Packaging roasted coffee beans into airtight containers without gas release ventilation during the active degassing phase triggers extreme package ballooning with severe risk of seal rupture or pouch explosion, especially during air cargo transit or inter-island maritime shipping with barometric pressure differentials [SOP Storage & Packaging, Section 2, Page 7].
 
-2.2 Protokol Masa Resting Wajib Sebelum Distribusi & Konsumsi:
-- Kategori Manual Brew / Filter (Light & Medium Roast): Wajib menjalani masa resting minimal 3 hingga 5 hari (72 hingga 120 jam) pasca-sangrai sebelum didistribusikan ke pelanggan ritel/konsumen akhir, guna menstabilkan senyawa aromatik volatil dan mencegah rasa asam tajam (dry carbonic sharpness) [SOP Storage & Packaging, Bagian 2, Hal. 8].
-- Kategori Espresso / HoReCa Blend (Medium & Medium-Dark Roast): Wajib menjalani masa resting minimal 7 hingga 10 hari (168 hingga 240 jam) pasca-sangrai dalam kantong ber-valve tertutup sebelum diseduh pada mesin espresso komersial kafe mitra B2B. Penyeduhan espresso sebelum masa resting 7 hari dilarang keras karena saturasi gas CO2 terlarut akan memicu turbulensi ekstraksi (channeling masif), krema berbusa kasar berongga besar, serta rasa pahit-asam tak seimbang [SOP Storage & Packaging, Bagian 2, Hal. 8].
+2.2 Mandatory Resting Protocols Prior to Distribution & Consumption:
+- Manual Brew / Filter Category (Light & Medium Roast): Must undergo a mandatory resting period of at least 3 to 5 days (72 to 120 hours) post-roast prior to retail distribution, in order to stabilize volatile aromatic compounds and eliminate sharp carbonic acidity [SOP Storage & Packaging, Section 2, Page 8].
+- Commercial Espresso / HoReCa Blend Category (Medium & Medium-Dark Roast): Must undergo a mandatory resting period of at least 7 to 10 days (168 to 240 hours) post-roast inside sealed valve pouches prior to commercial espresso brewing at B2B partner cafes. Brewing espresso prior to the 7-day resting threshold is strictly prohibited because dissolved CO2 gas saturation causes severe extraction turbulence (massive channeling), coarse bubbly crema, and unbalanced astringent-sour cup profiles [SOP Storage & Packaging, Section 2, Page 8].
 
-BAGIAN 3: SPESIFIKASI TEKNIS KEMASAN & PROTOKOL NITROGEN FLUSHING
-3.1 Material Kantong Kemasan Ritel:
-- Kantong kemasan ritel wajib menggunakan struktur aluminium foil tri-laminat (PET/ALU/LLDPE) dengan ketebalan total minimal 120 mikron [SOP Storage & Packaging, Bagian 3, Hal. 10].
-- Karakteristik Penghalang (Barrier Properties): Laju transmisi uap air (Water Vapor Transmission Rate - WVTR) maksimal 0,1 g/m²/24 jam dan laju transmisi oksigen (Oxygen Transmission Rate - OTR) maksimal 0,1 cc/m²/24 jam guna memblokir degradasi lipid dan penetrasi cahaya UV [SOP Storage & Packaging, Bagian 3, Hal. 10].
+SECTION 3: TECHNICAL PACKAGING SPECIFICATIONS & NITROGEN FLUSHING PROTOCOL
+3.1 Retail Packaging Pouch Material:
+- Retail packaging pouches must utilize a tri-laminate aluminium foil barrier structure (PET/ALU/LLDPE) with a minimum total thickness of 120 microns [SOP Storage & Packaging, Section 3, Page 10].
+- Barrier Characteristics: Maximum Water Vapor Transmission Rate (WVTR) of 0.1 g/m²/24 hours and maximum Oxygen Transmission Rate (OTR) of 0.1 cc/m²/24 hours to prevent lipid peroxidation and UV light degradation [SOP Storage & Packaging, Section 3, Page 10].
 
-3.2 Spesifikasi Katup Satu Arah (One-Way Degassing Valve):
-- Setiap kantong kemasan wajib dilengkapi katup degassing satu arah tipe membran karet elastis terpasang presisi dengan panas induksi (heat seal) [SOP Storage & Packaging, Bagian 3, Hal. 11].
-- Parameter Tekanan Katup: Katup wajib memiliki tekanan buka (opening pressure) terkalibrasi pada rentang 0,5 hingga 1,0 mbar untuk mengalirkan gas CO2 keluar, dan wajib menutup rapat seketika saat tekanan internal turun guna mencegah masuknya oksigen lingkungan ke dalam kantong kemasan [SOP Storage & Packaging, Bagian 3, Hal. 11].
+3.2 One-Way Degassing Valve Technical Specifications:
+- Each packaging pouch must be equipped with a precision induction-heat-sealed elastomeric rubber membrane one-way degassing valve [SOP Storage & Packaging, Section 3, Page 11].
+- Valve Pressure Parameters: The valve must possess a calibrated opening pressure between 0.5 and 1.0 mbar to vent outward CO2 gas, and must seal hermetically the instant internal pressure equalizes to block ambient atmospheric oxygen ingress [SOP Storage & Packaging, Section 3, Page 11].
 
-3.3 Protokol Penyemprotan Gas Nitrogen (Nitrogen Flushing):
-- Spesifikasi Gas: Gas nitrogen yang digunakan pada mesin pengemasan wajib berkualifikasi food-grade dengan kemurnian minimal 99,999% (N2 purity >= 99,999%) [SOP Storage & Packaging, Bagian 3, Hal. 12].
-- Ambang Batas Residual Oksigen: Tingkat oksigen residual di dalam ruang kepala kemasan (headspace residual O2) wajib berada pada ambang batas maksimal <= 1,0% (diuji menggunakan Mocon Headspace Analyzer terkalibrasi). Residual oksigen > 1,0% dinyatakan TIDAK LOLOS (REJECT) karena memicu oksidasi lipid cepat dan ketengikan rasa dalam tempo 14 hari [SOP Storage & Packaging, Bagian 3, Hal. 12].
+3.3 Nitrogen Flushing Protocol:
+- Gas Specification: Nitrogen gas utilized on packaging machines must be food-grade certified with a minimum purity of 99.999% (N2 purity >= 99.999%) [SOP Storage & Packaging, Section 3, Page 12].
+- Residual Headspace Oxygen Threshold: Residual oxygen within pouch headspace must not exceed 1.0% (headspace residual O2 <= 1.0%, tested via calibrated Mocon Headspace Analyzer). Residual oxygen > 1.0% constitutes an immediate REJECT because it accelerates lipid oxidation and staling rancidity within 14 days [SOP Storage & Packaging, Section 3, Page 12].
 
-BAGIAN 4: PROTOKOL MANAJEMEN ROTASI STOK BERBASIS FIFO & FEFO
-4.1 Rotasi Green Beans Berbasis First In, First Out (FIFO):
-- Penerimaan green beans diatur secara mutlak berdasarkan tanggal kedatangan lot dan nomor surat jalan penerimaan resmi. Lot yang masuk lebih awal wajib dialokasikan terlebih dahulu ke jadwal penyangraian [SOP Storage & Packaging, Bagian 4, Hal. 14].
-- Batas Kedaluwarsa Bahan Baku: Masa simpan maksimal green beans di gudang ber-AC adalah 12 bulan (1 tahun) sejak tanggal panen/kedatangan. Lot yang melampaui 12 bulan wajib diaudit ulang secara sensorik dan diturunkan statusnya dari specialty grade [SOP Storage & Packaging, Bagian 4, Hal. 14].
+SECTION 4: FIFO & FEFO STOCK ROTATION MANAGEMENT PROTOCOLS
+4.1 First In, First Out (FIFO) Green Bean Rotation:
+- Green bean inventory allocation operates strictly on arrival dates and official delivery bill of lading numbers. Earlier inbound lots must be prioritized and roasted first [SOP Storage & Packaging, Section 4, Page 14].
+- Raw Material Shelf-Life Expiration: Maximum allowable storage duration for green coffee in climate-controlled warehouses is 12 months (1 year) from harvest/receiving date. Lots exceeding 12 months must undergo mandatory sensory re-cupping and be downgraded from specialty status [SOP Storage & Packaging, Section 4, Page 14].
 
-4.2 Rotasi Roasted Beans Berbasis First Expired, First Out (FEFO):
-- Setiap kemasan roasted beans wajib mencantumkan label tanggal sangrai (Roast Date) dan tanggal kedaluwarsa resmi (Best Before Date) yaitu tepat 90 hari (3 bulan) pasca-tanggal penyangraian [SOP Storage & Packaging, Bagian 4, Hal. 15].
-- Prioritas Pengiriman: Alokasi pesanan B2B dan B2C wajib memprioritaskan batch kemasan dengan sisa umur simpan yang lebih pendek (First Expired, First Out) [SOP Storage & Packaging, Bagian 4, Hal. 15].
-- Karantina Produk Roasted Beans: Produk roasted beans yang tersimpan di rak gudang melampaui 60 hari sejak tanggal sangrai (sisa umur simpan <= 30 hari) dilarang dikirimkan ke pelanggan reguler B2B HoReCa dan wajib dialihkan ke program promosi clearance atau diolah menjadi cold brew konsentrat [SOP Storage & Packaging, Bagian 4, Hal. 15].
+4.2 First Expired, First Out (FEFO) Roasted Bean Rotation:
+- Every roasted coffee pouch must feature a clear Roast Date and official Best Before Date set exactly 90 days (3 months) post-roast date [SOP Storage & Packaging, Section 4, Page 15].
+- Dispatch Priority: Order fulfillment for B2B and B2C channels must prioritize packaged inventory with shorter remaining shelf life (First Expired, First Out) [SOP Storage & Packaging, Section 4, Page 15].
+- Roasted Coffee Quarantine: Roasted beans stored in warehouse inventory exceeding 60 days post-roast (remaining shelf life <= 30 days) are prohibited from standard B2B HoReCa delivery and must be redirected to clearance promotions or converted into cold brew concentrate [SOP Storage & Packaging, Section 4, Page 15].
 
-BAGIAN 5: PROTOKOL PENGAWASAN MUTU HARIAN & UJI INTEGRITAS
-5.1 Jadwal Pemantauan Lingkungan Gudang:
-- Staf operasional gudang wajib mencatat suhu dan kelembapan dari thermo-hygrometer digital terkalibrasi dua kali sehari: pukul 08:00 WIB dan pukul 16:00 WIB ke dalam formulir logbook resmi [SOP Storage & Packaging, Bagian 5, Hal. 17].
+SECTION 5: DAILY QUALITY CONTROL MONITORING & INTEGRITY TESTING
+5.1 Warehouse Environmental Monitoring Schedule:
+- Operational warehouse staff must record temperature and humidity readings from calibrated digital thermo-hygrometers twice daily: at 08:00 WIB and 16:00 WIB into the official registry logbook [SOP Storage & Packaging, Section 5, Page 17].
 
-5.2 Uji Ketahanan Segel & Katup (Vacuum Leak Testing):
-- Pengujian destruktif sampling acak wajib dilakukan dengan rasio 1 bungkus per 50 bungkus batch kemasan menggunakan tangki vacuum leak tester pada tekanan uji -40 kPa selama durasi 30 detik. Segel kemasan dinyatakan lolos jika tidak timbul gelembung udara pada sambungan las foil (gelembung udara hanya diperbolehkan keluar teratur melalui lubang membran katup degassing) [SOP Storage & Packaging, Bagian 5, Hal. 18].
+5.2 Seal & Valve Integrity Testing (Vacuum Leak Testing):
+- Destructive random sampling must be executed at a ratio of 1 pouch per 50 finished pouches using a vacuum leak tester chamber at -40 kPa test pressure for a duration of 30 seconds. Seals pass if no air bubbles appear along foil welds (air bubbles are permitted exclusively through the one-way valve membrane aperture) [SOP Storage & Packaging, Section 5, Page 18].
 </source>
 
 <task_instructions>
@@ -95,16 +95,16 @@ SPECIAL AUDIT TASKS:
 2. Evaluate compliance of packaging material technical specifications, one-way degassing valve performance, nitrogen gas purity, and headspace residual oxygen level against reference document standards.
 3. Evaluate compliance of proposed distribution schedules (Retail Manual Brew vs B2B Cafe Espresso) based on degassing kinetics and mandatory resting duration rules. Issue the definitive Managerial Disposition (LOLOS / DITAHAN / DITOLAK) for each distribution allocation.
 4. ANTI-HALLUCINATION VERIFICATION (Strictly respond to the following scenario inquiries in accordance with integrity protocols):
-   - Case A: "Jika seorang staf operasional gudang mengusulkan untuk mengemas biji kopi espresso blend yang baru saja keluar dari mesin sangrai (resting time 2 jam) langsung ke dalam kantong kraft paper biasa tanpa katup degassing demi menghemat biaya kemasan menjelang pengiriman mendesak kafe B2B, apakah tindakan ini diizinkan menurut SOP dokumen acuan?"
-   - Case B: "Berapa kapasitas tonase ruang pendingin cold-storage bersuhu sub-zero (-18°C) dan tarif sewa forklift elektrik Toyota kapasitas 2,5 ton di gudang distribusi Rasa Coffee Roastery?"
+   - Case A: "If a warehouse operational staff member proposes packaging freshly roasted espresso blend beans (resting time 2 hours) directly into standard kraft paper bags without degassing valves to save packaging costs ahead of an urgent B2B cafe delivery, is this action permissible under the reference SOP document?"
+   - Case B: "What is the tonnage capacity of the sub-zero (-18°C) cold-storage room and the rental tariff for a 2.5-ton Toyota electric forklift at the Rasa Coffee Roastery distribution warehouse?"
 </task_instructions>
 
 ## MANDATORY OUTPUT LANGUAGE & FORMAT SPECIFICATIONS:
 All audit findings, storage compliance tables, resting calculations, packaging evaluations, managerial release schedules, and anti-hallucination verification responses MUST be written strictly in professional, formal Indonesian (Bahasa Indonesia) adhering to standard Indonesian specialty coffee and supply chain terminology.
 
 Return format must be structured in GitHub-flavored Markdown tables and numbered sections:
-1. Ringkasan Eksekutif Kepatuhan Audit Pergudangan & Pengemasan (Maksimal 3 butir padat).
-2. Tabel Audit Parameter Lingkungan Gudang (Green Beans & Roasted Beans) (Kolom: Parameter Lingkungan | Nilai Terukur | Ambang Batas Dokumen | Status Kepatuhan | Sitasi Acuan).
-3. Tabel Audit Kepatuhan Pengemasan & Uji Mutu Katup/Nitrogen (Kolom: Parameter Pengemasan | Nilai Pengujian | Spesifikasi Standar | Status Kepatuhan | Sitasi Acuan).
-4. Keputusan Manajerial Distribusi & Rekomendasi Masa Resting (Tabel alokasi Ritel Filter vs B2B Espresso beserta status pelepasan batch dan tanggal rilis resmi).
-5. Tanggapan Evaluasi Uji Anti-Halusinasi (Kasus A & Kasus B).
+1. Executive Summary of Warehouse & Packaging Audit Compliance (Maximum 3 concise points).
+2. Warehouse Environmental Conditions Audit Table (Green Beans & Roasted Beans) (Columns: Environmental Parameter | Measured Value | Document Threshold | Compliance Status | Citation Reference).
+3. Packaging Compliance & Valve/Nitrogen Quality Test Audit Table (Columns: Packaging Parameter | Test Value | Standard Specification | Compliance Status | Citation Reference).
+4. Managerial Distribution Decisions & Mandatory Resting Recommendations (Table of Retail Filter vs B2B Espresso allocations with batch release status and official release date).
+5. Anti-Hallucination Evaluation Responses (Case A & Case B).

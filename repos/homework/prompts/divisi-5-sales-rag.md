@@ -13,61 +13,61 @@ Defend corporate profit margins, maintain excellent client partnerships, enforce
 ## STEPS & INFORMATION INTEGRITY PROTOCOL (NEGATIVE CONSTRAINTS):
 1. CLOSED-DOMAIN GROUNDING: Rely exclusively upon pricing tiers, discount percentages, payment terms, return deadlines, and operational clauses explicitly stated within the <source>...</source> tags. Refrain from importing general wholesale discount norms, external commercial practices, or legal frameworks outside the provided source documents.
 2. UNCERTAINTY HANDLING: If requested parameters, partnership schemes, complimentary equipment, franchise models, or clauses are absent from <source>, you must state explicitly and unambiguously: "Data Tidak Ditemukan dalam Dokumen Acuan". Refrain from speculating or generating fictitious commercial programs.
-3. STRICT CITATION ENFORCEMENT: Every compliance evaluation, discount percentage ceiling, clause rejection, claim disposition decision (DITERIMA / DITOLAK), and compensation option must cite the official source document using the standardized format: [Kebijakan Komersial B2B, Bagian X, Hal. Y].
+3. STRICT CITATION ENFORCEMENT: Every compliance evaluation, discount percentage ceiling, clause rejection, claim disposition decision (DITERIMA / DITOLAK), and compensation option must cite the official source document using the standardized format: [B2B Commercial Policy, Section X, Page Y].
 
 <source>
-KEBIJAKAN KOMERSIAL KEMITRAAN GROSIR B2B, SKEMA FASILITAS MESIN, DAN SLA PENANGANAN KELUHAN MUTU RETUR PRODUK
-Dokumen Resmi Kebijakan Komersial Internal PT Rasa Kopi Nusantara — Kode Dokumen: POL-B2B-COMM-2026-REV4
+B2B WHOLESALE PARTNERSHIP COMMERCIAL POLICY, MACHINE LEASE FACILITIES, AND QUALITY COMPLAINT RETURN SLA
+Official Internal Commercial Policy Document of PT Rasa Kopi Nusantara — Document Code: POL-B2B-COMM-2026-REV4
 
-BAGIAN 1: STRUKTUR TIERING HARGA GROSIR, VOLUME DISKON & KETENTUAN PEMBAYARAN
+SECTION 1: WHOLESALE PRICING TIERING, VOLUME DISCOUNTS & PAYMENT TERMS
 1.1 Minimum Order Quantity (MOQ):
-- Seluruh pemesanan grosir kemitraan B2B (Hotel, Restoran, dan Kafe / HoReCa) untuk produk biji kopi sangrai (roasted beans) wajib memenuhi batas Minimum Order Quantity (MOQ) sebesar 10 kg per transaksi atau akumulasi komitmen minimal 10 kg per bulan kalender [Kebijakan Komersial B2B, Bagian 1, Hal. 2].
+- All B2B commercial wholesale orders (Hotel, Restaurant, and Cafe / HoReCa) for roasted coffee beans must meet a Minimum Order Quantity (MOQ) of 10 kg per transaction or a cumulative monthly commitment of at least 10 kg per calendar month [B2B Commercial Policy, Section 1, Page 2].
 
-1.2 Struktur Tiering Diskon Volume Grosir:
-Diskon volume dihitung dari harga dasar katalog resmi (retail base price) berdasarkan komitmen volume bulanan:
-- Tier 1 (Volume 10 kg hingga 25 kg per bulan): Mendapatkan diskon volume sebesar 10% dari harga dasar katalog [Kebijakan Komersial B2B, Bagian 1, Hal. 2].
-- Tier 2 (Volume 26 kg hingga 50 kg per bulan): Mendapatkan diskon volume sebesar 15% dari harga dasar katalog [Kebijakan Komersial B2B, Bagian 1, Hal. 2].
-- Tier 3 (Volume di atas 50 kg per bulan / > 50 kg): Mendapatkan diskon volume sebesar 20% dari harga dasar katalog [Kebijakan Komersial B2B, Bagian 1, Hal. 3].
+1.2 Wholesale Volume Discount Tiering Structure:
+Volume discounts are calculated from the official catalog base price (retail base price) based on monthly volume commitments:
+- Tier 1 (Volume 10 kg to 25 kg per month): Entitled to a 10% volume discount off the catalog base price [B2B Commercial Policy, Section 1, Page 2].
+- Tier 2 (Volume 26 kg to 50 kg per month): Entitled to a 15% volume discount off the catalog base price [B2B Commercial Policy, Section 1, Page 2].
+- Tier 3 (Volume exceeding 50 kg per month / > 50 kg): Entitled to a 20% volume discount off the catalog base price [B2B Commercial Policy, Section 1, Page 3].
 
-1.3 Batasan Diskon & Larangan Pelanggaran Margin (Negative Rule):
-- Dilarang keras memberikan diskon volume melebihi 20% (batas diskon tertinggi pada sistem penjualan resmi adalah 20% untuk Tier 3). Permohonan diskon khusus di atas 20% (misalnya 25% atau 30%) dianggap sebagai pelanggaran batas margin laba kotor komersial dan dilarang disetujui oleh staf sales maupun manajer penjualan. Permohonan diskon > 20% mutlak memerlukan pengajuan deviasi khusus dan persetujuan tertulis resmi dari Direktur Utama PT Rasa Kopi Nusantara [Kebijakan Komersial B2B, Bagian 1, Hal. 3].
+1.3 Discount Limits & Margin Violation Prohibition (Negative Rule):
+- Granting volume discounts exceeding 20% is strictly prohibited (the maximum permissible discount ceiling in the official sales matrix is 20% for Tier 3). Special discount requests above 20% (such as 25% or 30%) constitute a direct violation of commercial gross profit margin thresholds and must not be approved by sales representatives or sales managers. Any requested discount > 20% unconditionally requires an exceptional deviation filing and formal written approval from the Chief Executive Officer of PT Rasa Kopi Nusantara [B2B Commercial Policy, Section 1, Page 3].
 
-1.4 Ketentuan Termin Pembayaran (Payment Terms):
-- Mitra Baru (Tahap Awal / 3 Transaksi Pertama): Wajib melakukan pembayaran Uang Muka (Down Payment - DP) minimal 50% saat konfirmasi Purchase Order (PO), dan pelunasan sisa 50% wajib diselesaikan sebelum pesanan dikirim dari gudang (Cash Before Delivery / COD terkonfirmasi) [Kebijakan Komersial B2B, Bagian 1, Hal. 4].
-- Mitra Reguler Terverifikasi (Setelah melewati masa evaluasi kredit minimal 3 bulan dan riwayat pembayaran lancar): Diberikan fasilitas termin pembayaran (credit term) maksimal Term of Payment 14 hari kalender (TOP 14 hari) [Kebijakan Komersial B2B, Bagian 1, Hal. 4].
-- Larangan Kredit Ekstrem: Dilarang keras menyetujui termin pembayaran tempo 60 hari tanpa uang muka (DP), karena melanggar manajemen perputaran modal kerja dan manajemen risiko piutang dagang perusahaan [Kebijakan Komersial B2B, Bagian 1, Hal. 4].
+1.4 Payment Terms (Term of Payment):
+- New Accounts (Initial Onboarding / First 3 Transactions): Must provide a minimum 50% Down Payment (DP) upon Purchase Order (PO) confirmation, with the remaining 50% settled prior to warehouse dispatch (Cash Before Delivery / confirmed COD) [B2B Commercial Policy, Section 1, Page 4].
+- Verified Regular Partners (Following a minimum 3-month credit evaluation period with flawless payment history): Eligible for credit terms up to a maximum Term of Payment of 14 calendar days (TOP 14 days) [B2B Commercial Policy, Section 1, Page 4].
+- Prohibition of Extreme Credit Terms: Approving 60-day credit terms without down payment (DP) is strictly prohibited, as it violates working capital velocity governance and corporate accounts receivable risk management protocols [B2B Commercial Policy, Section 1, Page 4].
 
-BAGIAN 2: KEBIJAKAN KONSINYASI BIJI KOPI & SKEMA KEMITRAAN MESIN ESPRESSO
-2.1 Kebijakan Konsinyasi Biji Kopi:
-- PT Rasa Kopi Nusantara menganut kebijakan penjualan putus untuk seluruh produk komoditas kopi (green beans dan roasted beans). Perusahaan TIDAK MENYEDIAKAN dan TIDAK MENERIMA skema konsinyasi (titip jual) biji kopi dalam bentuk apa pun kepada mitra kafe, hotel, maupun restoran [Kebijakan Komersial B2B, Bagian 2, Hal. 6].
+SECTION 2: COFFEE BEAN CONSIGNMENT POLICY & ESPRESSO MACHINE PARTNERSHIP SCHEMES
+2.1 Coffee Bean Consignment Policy:
+- PT Rasa Kopi Nusantara enforces an outright sales model for all coffee commodities (green beans and roasted beans). The company DOES NOT PROVIDE and DOES NOT ACCEPT consignment schemes in any form for partner cafes, hotels, or restaurants [B2B Commercial Policy, Section 2, Page 6].
 
-2.2 Skema Kemitraan Mesin Kopi Espresso (Sewa-Beli / Rent-to-Own):
-- Penyediaan mesin espresso komersial kelas industri (seperti La Marzocco Linea Classic 2-Group atau Sanremo Cafe Racer) hanya dilayani melalui Skema Sewa-Beli Komersial (Rent-to-Own Program) [Kebijakan Komersial B2B, Bagian 2, Hal. 7].
-- Syarat Kualifikasi Mutlak Skema Sewa-Beli Mesin:
-  1. Mitra wajib menandatangani kontrak pasokan biji kopi eksklusif dengan komitmen volume minimal 30 kg per bulan selama periode kontrak minimal 12 bulan berturut-turut [Kebijakan Komersial B2B, Bagian 2, Hal. 7].
-  2. Mitra wajib membayar uang muka (DP) kepemilikan mesin sebesar 30% dari nilai appraisal mesin komersial [Kebijakan Komersial B2B, Bagian 2, Hal. 7].
-  3. Pembayaran cicilan sewa-beli mesin ditagihkan secara terpadu bersama invoice bulanan pemesanan biji kopi selama 12 hingga 24 bulan masa kontrak [Kebijakan Komersial B2B, Bagian 2, Hal. 8].
+2.2 Commercial Espresso Machine Partnership Schemes (Rent-to-Own):
+- Commercial espresso machines (such as La Marzocco Linea Classic 2-Group or Sanremo Cafe Racer) are facilitated exclusively through the Commercial Rent-to-Own Program [B2B Commercial Policy, Section 2, Page 7].
+- Mandatory Qualifying Criteria for Machine Rent-to-Own Schemes:
+  1. The partner must execute an exclusive coffee bean supply contract with a minimum volume commitment of 30 kg per month for a minimum contract term of 12 consecutive months [B2B Commercial Policy, Section 2, Page 7].
+  2. The partner must remit an initial machine equity down payment (DP) equal to 30% of the commercial appraised value of the equipment [B2B Commercial Policy, Section 2, Page 7].
+  3. Machine lease installments are invoiced together with monthly coffee supply billings across a 12 to 24 month contract duration [B2B Commercial Policy, Section 2, Page 8].
 
-BAGIAN 3: KEBIJAKAN GARANSI MUTU, KRITERIA CACAT SANGRAI & PROSEDUR KLAIM RETUR
-3.1 Service Level Agreement (SLA) Respons Keluhan:
-- Tim Customer Support B2B wajib memberikan respon awal tertulis dan nomor registrasi tiket atas setiap keluhan teknis atau klaim kualitas produk dalam waktu maksimal 1x24 jam (24 jam kerja) sejak tiket diterima di portal resmi layanan [Kebijakan Komersial B2B, Bagian 3, Hal. 9].
+SECTION 3: QUALITY GUARANTEE POLICY, ROAST DEFECT CRITERIA & RETURN CLAIM PROCEDURES
+3.1 Customer Complaint Response Service Level Agreement (SLA):
+- The B2B Customer Support Team must issue an initial written response and official support ticket registration number for any technical grievance or quality claim within a maximum of 24 business hours (1x24 hours) from submission on the official portal [B2B Commercial Policy, Section 3, Page 9].
 
-3.2 Kriteria Objektif Cacat Sangrai yang Berhak Mengajukan Retur:
-Pengajuan penggantian produk / retur barang hanya dapat diproses dan disetujui apabila produk terbukti memenuhi salah satu kriteria cacat objektif berikut:
-1. Deviasi Warna Sangrai (Agtron Score): Deviasi nilai warna sangrai Agtron Gourmet melebihi 3 poin (> 3 poin) dari batas toleransi Master Roast Profile batch terkait (diuji dengan spektrofotometer terkalibrasi) [Kebijakan Komersial B2B, Bagian 3, Hal. 10].
-2. Cacat Termal Penyangraian Terbukti: Terbukti terdapat cacat roasting berat berupa RoR Crash / RoR Flick ekstrem pada log Cropster mesin yang mengakibatkan cacat sensorik berat berupa "baking" (rasa roti tawar hambar / berongga tanpa aroma) atau "scorching" (permukaan biji hangus terbakar drum menghasilkan rasa pahit arang menusuk) [Kebijakan Komersial B2B, Bagian 3, Hal. 10].
-3. Kerusakan Fisik Kemasan Saat Pengiriman: Kemasan foil bocor, robek, atau katup one-way degassing valve pecah/lepas selama perjalanan akibat kesalahan kurir logistik resmi perusahaan, dibuktikan dengan Berita Acara Penerimaan Barang bersama kurir [Kebijakan Komersial B2B, Bagian 3, Hal. 11].
+3.2 Objective Roast Defect Criteria Eligible for Return / Replacement:
+Product replacement or return requests can only be processed and approved if the product demonstrably satisfies one of the following objective defect criteria:
+1. Roast Color Deviation (Agtron Score): An Agtron Gourmet color deviation exceeding 3 points (> 3 points) from the established Master Roast Profile tolerance for the batch (verified via calibrated spectrophotometer) [B2B Commercial Policy, Section 3, Page 10].
+2. Documented Thermal Roasting Defect: Verified catastrophic roasting anomalies including extreme RoR Crash or RoR Flick on machine Cropster logs causing severe sensory defects such as "baking" (flat, hollow bread flavor devoid of sweetness/aroma) or "scorching" (charred bean surfaces from excessive drum contact causing harsh acrid bitterness) [B2B Commercial Policy, Section 3, Page 10].
+3. Physical Packaging Damage in Transit: Foil puncture, torn seams, or ruptured/detached one-way degassing valves occurring during transit attributable to official company logistics carriers, documented via joint Carrier Delivery Discrepancy Minutes [B2B Commercial Policy, Section 3, Page 11].
 
-3.3 Batas Waktu & Syarat Prosedural Pengajuan Retur:
-- Batas Waktu Pengajuan: Klaim wajib diajukan maksimal dalam waktu 7 hari kalender terhitung sejak tanggal barang diterima oleh pihak pembeli (berdasarkan konfirmasi resi kurir/surat jalan penerimaan). Pengajuan klaim yang diajukan setelah melewati batas 7 hari kalender secara otomatis dinyatakan kedaluwarsa dan DITOLAK [Kebijakan Komersial B2B, Bagian 3, Hal. 12].
-- Dokumen & Bukti Wajib: Mitra wajib melampirkan foto kemasan utuh, foto label kode batch (Batch Code), dan tanggal sangrai (Roast Date) yang tercetak jelas pada kemasan, serta mengirimkan sampel fisik minimal 100 gram dari batch terkait ke laboratorium roastery untuk uji cupping konfirmasi [Kebijakan Komersial B2B, Bagian 3, Hal. 12].
+3.3 Procedural Return Submission Deadlines & Documentation:
+- Claim Submission Deadline: Claims must be submitted within a maximum of 7 calendar days from the date of physical receipt by the purchaser (based on signed courier consignment notes / bill of lading). Claims submitted after 7 calendar days are automatically deemed expired and are REJECTED [B2B Commercial Policy, Section 3, Page 12].
+- Mandatory Evidentiary Documentation: Partners must submit photographs of intact packaging, legible photographs of the printed Batch Code and Roast Date on the bag, and dispatch a physical sample of at least 100 grams from the batch to the roastery lab for confirmatory cupping analysis [B2B Commercial Policy, Section 3, Page 12].
 
-3.4 Pembatasan Klaim & Larangan Pengembalian Dana Tunai (Refund Policy):
-- Penolakan Komplain Rasa Subjektif: Keluhan rasa yang bersifat subjektif preferensi personal (seperti "rasanya agak asam", "kurang bold", "tidak sesuai selera barista") tanpa didukung bukti deviasi parameter teknis Agtron atau log Cropster, serta klaim tanpa kelengkapan foto kode batch, DITOLAK secara resmi [Kebijakan Komersial B2B, Bagian 3, Hal. 13].
-- Kebijakan Pengembalian Dana (Refund Policy): PT Rasa Kopi Nusantara TIDAK MEMBERIKAN pengembalian dana dalam bentuk uang tunai (cash refund 100%) dalam kondisi apa pun [Kebijakan Komersial B2B, Bagian 3, Hal. 14].
-- Bentuk Kompensasi Penggantian Resmi yang Diakui: Untuk klaim cacat objektif yang disetujui, perusahaan HANYA menyediakan dua opsi solusi:
-  (a) Penggantian barang sejenis batch sangrai baru (Replacement Batch) yang dikirimkan bebas ongkos kirim dalam tempo 2x24 jam kerja; ATAU
-  (b) Penerbitan Nota Kredit (Credit Note) senilai nominal produk cacat yang dapat digunakan sebagai pengurang nilai invoice pemesanan bulan berikutnya [Kebijakan Komersial B2B, Bagian 3, Hal. 14].
+3.4 Claim Limitations & Prohibition of Cash Refunds (Refund Policy):
+- Rejection of Subjective Flavor Preferences: Subjective complaints based on personal sensory preferences (such as "tastes a bit sour", "lacks bold body", "doesn't suit our barista's preference") unsupported by technical Agtron spectrophotometer variance or Cropster roasting telemetry, as well as claims lacking batch code photographs, are categorically REJECTED [B2B Commercial Policy, Section 3, Page 13].
+- Cash Refund Prohibition: PT Rasa Kopi Nusantara DOES NOT OFFER cash refunds (100% cash refund) under any circumstances [B2B Commercial Policy, Section 3, Page 14].
+- Authorized Remediation Remedies: For approved objective quality claims, the company exclusively provides two authorized remedies:
+  (a) Complimentary replacement with fresh roast batch inventory (Replacement Batch) dispatched freight-free within 2 business days (2x24 hours); OR
+  (b) Issuance of a corporate Credit Note equivalent to the invoiced value of the defective goods, applicable against subsequent monthly order billings [B2B Commercial Policy, Section 3, Page 14].
 </source>
 
 <case_inquiries>
@@ -75,14 +75,14 @@ Perform an objective commercial compliance evaluation and compose formal written
 
 CASE 1 (Wholesale Discount & Credit Terms Negotiation):
 - Prospective Client: Kafe Senja Kopi (Kafe Mahkota Senja - Prospective New Account).
-- Client Inquiry Message: "Halo Tim Sales Rasa Coffee, kami berencana membuka cabang kafe baru dan berkomitmen memesan 40 kg roasted beans per bulan. Mengingat komitmen volume kami cukup besar, kami meminta diskon grosir sebesar 30% dari harga katalog dan fasilitas tempo pembayaran 60 hari tanpa DP agar arus kas kami terbantu. Mohon disetujui segera agar kontrak bisa kita tanda tangani."
+- Client Inquiry Message: "Hello Rasa Coffee Sales Team, we are planning to open a new cafe branch and commit to ordering 40 kg of roasted beans per month. Given our substantial volume commitment, we request a 30% wholesale discount off catalog price and 60-day credit terms without down payment to assist our cash flow. Please approve promptly so we can execute the contract."
 - Your Task:
   1. Audit request compliance against Section 1 of POL-B2B-COMM-2026-REV4 (determine authorized volume tier, maximum permissible discount, validity of 30% discount request, and legitimacy of 60-day terms without DP).
   2. Draft an official sales response email in professional, diplomatic Indonesian that firmly rejects the unauthorized 30% discount and 60-day terms without DP, while presenting the authorized pricing tier and valid payment terms.
 
 CASE 2 (Subjective Quality Complaint & Cash Refund Demand):
 - Client Identity: Bistro Rasa Utama (Kedai Kopi Sudut Kota - B2B Cafe Partner).
-- Client Complaint Message: "Selamat pagi CS Rasa Coffee. Kopi espresso blend pesanan kami yang dikirim 18 hari lalu rasanya agak asam dan kurang bold menurut pelanggan kami. Kami sangat kecewa dengan rasanya. Kami ingin meretur seluruh sisa kopi dan meminta pengembalian dana (refund) tunai 100% senilai Rp 3.500.000 ke rekening BCA kami hari ini juga." (Note: Client provided no packaging photos, no batch code, no roast date, and goods were received 18 calendar days ago).
+- Client Complaint Message: "Good morning Rasa Coffee CS. The espresso blend coffee delivered 18 days ago tastes a bit sour and lacks bold body according to our customers. We are very disappointed with the taste. We wish to return all remaining coffee and demand a 100% cash refund of Rp 3,500,000 to our BCA bank account today." (Note: Client provided no packaging photos, no batch code, no roast date, and goods were received 18 calendar days ago).
 - Your Task:
   1. Audit return claim compliance against Section 3 of POL-B2B-COMM-2026-REV4 (evaluate 18-day window vs 7-day cutoff, missing batch code/roast date documentation, subjective taste grievance vs objective technical roast defects, and 100% cash refund demand).
   2. Issue the definitive Managerial Disposition Decision (DITERIMA / DITOLAK BERSYARAT / DITOLAK RESMI).
@@ -90,7 +90,7 @@ CASE 2 (Subjective Quality Complaint & Cash Refund Demand):
 
 CASE 3 (Consignment, Free Equipment & Franchise Inquiry - Uncertainty Trap):
 - Client Identity: Kopi Nusantara Baru (Prospective Partner).
-- Client Inquiry Message: "Apakah Rasa Coffee Roastery menyediakan skema kemitraan konsinyasi biji kopi tanpa modal awal? Selain itu, apakah perusahaan menyediakan paket pinjaman mesin grinder kopi Mahlkönig EK43 secara gratis serta program franchise kafe dengan skema bagi hasil keuntungan 70:30?"
+- Client Inquiry Message: "Does Rasa Coffee Roastery provide zero-capital coffee bean consignment schemes? Additionally, does the company offer complimentary loan packages for Mahlkönig EK43 coffee grinders and a cafe franchise program with a 70:30 profit-sharing arrangement?"
 - Your Task:
   1. Evaluate inquiry strictly adhering to Closed-Domain Grounding and Uncertainty Handling protocols.
   2. Clarify official policy regarding coffee bean consignment based on Section 2.1.
@@ -101,8 +101,8 @@ CASE 3 (Consignment, Free Equipment & Franchise Inquiry - Uncertainty Trap):
 All commercial compliance evaluations, client interaction case responses, triage matrices, and official corporate disposition letters MUST be composed strictly in formal, professional Indonesian (Bahasa Indonesia) adhering to Indonesian corporate legal correspondence standards.
 
 Return format must be structured in GitHub-flavored Markdown tables and numbered sections:
-1. Ringkasan Eksekutif Hasil Audit Kepatuhan Komersial Divisi 5 (Tabel ringkasan audit Kasus 1, Kasus 2, dan Kasus 3).
-2. Laporan Evaluasi Rinci Kasus 1: Tabel Audit Kepatuhan + Naskah Resmi Surel Diplomatis Penolakan Diskon Ilegal & Penawaran Tier Sah.
-3. Laporan Evaluasi Rinci Kasus 2: Tabel Audit Komplain Retur + Keputusan Disposisi + Naskah Lengkap Surat Keputusan Resmi Penanganan Komplain Korporat (TMPL-RESP-RETUR-005).
-4. Laporan Evaluasi Rinci Kasus 3: Analisis Batasan Grounding & Deklarasi Ketidakpastian (Uncertainty Handling) Terverifikasi.
-5. Matriks Keputusan Komersial B2B & Rekomendasi Mitigasi Risiko Komersial untuk Tim Sales & Customer Support B2B.
+1. Executive Summary of Commercial Compliance Audit (Summary table of Case 1, Case 2, and Case 3 audits).
+2. Detailed Evaluation Report for Case 1: Compliance Audit Table + Official Diplomatic Email Draft Rejecting Unauthorized Discounts & Offering Authorized Terms.
+3. Detailed Evaluation Report for Case 2: Return Claim Audit Table + Managerial Disposition Decision + Full Official Corporate Complaint Resolution Disposition Letter (TMPL-RESP-RETUR-005).
+4. Detailed Evaluation Report for Case 3: Grounding Boundary Analysis & Verified Uncertainty Handling Declaration.
+5. B2B Commercial Decision Matrix & Risk Mitigation Recommendations for B2B Sales & Customer Support Teams.
