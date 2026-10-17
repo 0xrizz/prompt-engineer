@@ -40,13 +40,35 @@ class RepoProfile:
 
 @dataclass
 class SessionSummary:
-    harness: str  # 'antigravity', 'claude-code'
-    session_id: str
-    repo_name: str
-    user_goal: str
+    harness: str = "antigravity"  # 'antigravity', 'claude-code'
+    session_id: str = ""
+    repo_name: str = ""
+    user_goal: str = ""
     key_tools: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
     last_turn_state: str = ""
+    user_intent: str = ""
+    turns: int = 0
+    tools_used: list[str] = field(default_factory=list)
+    files_modified: list[str] = field(default_factory=list)
+    errors_encountered: list[str] = field(default_factory=list)
+    raw_snippet: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.user_intent and self.user_goal:
+            self.user_intent = self.user_goal
+        elif not self.user_goal and self.user_intent:
+            self.user_goal = self.user_intent
+
+        if not self.tools_used and self.key_tools:
+            self.tools_used = list(self.key_tools)
+        elif not self.key_tools and self.tools_used:
+            self.key_tools = list(self.tools_used)
+
+        if not self.errors_encountered and self.errors:
+            self.errors_encountered = list(self.errors)
+        elif not self.errors and self.errors_encountered:
+            self.errors = list(self.errors_encountered)
 
 
 @dataclass
