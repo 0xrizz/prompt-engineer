@@ -168,3 +168,95 @@ def test_harvest_target_dispatch_rea(tmp_path: Path):
     bundle = harvester.harvest_target(str(p), repo_name="test-repo")
     assert len(bundle.records) == 1
     assert bundle.records[0].provenance["source"] == "morluto/rea"
+
+
+def test_harvest_target_scalar_json(tmp_path: Path):
+    p = tmp_path / "scalar.json"
+    p.write_text("true\n", encoding="utf-8")
+
+    harvester = AppFeatureHarvester()
+    bundle = harvester.harvest_target(str(p), repo_name="test-repo")
+    assert len(bundle.records) == 1
+    assert bundle.records[0].facet == "raw-text"
+
+
+def test_harvest_python_lexical_scoping_and_cls(tmp_path: Path):
+    code = """
+class MyHandler:
+    @classmethod
+    def create(cls, name: str) -> "MyHandler":
+        return MyHandler()
+
+    def process(self, data: str) -> None:
+        pass
+
+def process(data: str) -> None:
+    def inner_helper():
+        pass
+    pass
+"""
+    p = tmp_path / "handler.py"
+    p.write_text(code, encoding="utf-8")
+
+    harvester = AppFeatureHarvester()
+    bundle = harvester.harvest_target(str(p), repo_name="test-repo")
+
+    rec = bundle.records[0]
+    assert rec.observations["classes"] == ["MyHandler"]
+    assert "create" in rec.observations["methods"]
+    assert "process" in rec.observations["methods"]
+    # Standalone function 'process' should be in functions despite same name as method
+    assert "process" in rec.observations["functions"]
+    # Inner helper should not pollute top-level functions or methods
+    assert "inner_helper" not in rec.observations["functions"]
+    assert "inner_helper" not in rec.observations["methods"]
+    # cls should not trigger missing type annotation unknown
+    assert not any("cls" in u.question for u in bundle.unknowns)
+
+
+def test_harvest_javascript_multiline_imports(tmp_path: Path):
+    js_code = """
+import {
+    useState,
+    useEffect
+} from 'react';
+import axios from 'axios';
+
+export const doSomething = () => {};
+"""
+    p = tmp_path / "app.js"
+    p.write_text(js_code, encoding="utf-8")
+
+    harvester = AppFeatureHarvester()
+    bundle = harvester.harvest_target(str(p), repo_name="test-repo")
+
+    rec = bundle.records[0]
+    assert "react" in rec.observations["imports"]
+    assert "axios" in rec.observations["imports"]
+
+
+def test_harvest_openapi_filters_non_http_methods(tmp_path: Path):
+    spec = """{
+  "openapi": "3.0.0",
+  "paths": {
+    "/items": {
+      "summary": "Item list operations",
+      "description": "Path level description",
+      "get": {
+        "summary": "List Items"
+      }
+    }
+  }
+}"""
+    p = tmp_path / "spec.json"
+    p.write_text(spec, encoding="utf-8")
+
+    harvester = AppFeatureHarvester()
+    bundle = harvester.harvest_target(str(p), repo_name="test-repo")
+
+    rec = bundle.records[0]
+    endpoints = rec.observations["endpoints"]
+    assert "/items" in endpoints
+    assert endpoints["/items"]["methods"] == ["get"]
+    assert "summary" not in endpoints["/items"]["methods"]
+    assert "description" not in endpoints["/items"]["methods"]

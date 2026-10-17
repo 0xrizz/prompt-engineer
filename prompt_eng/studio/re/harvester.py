@@ -11,6 +11,8 @@ from typing import Any
 
 from .models import EvidenceBundle, EvidenceRecord, UnknownItem
 
+VALID_HTTP_METHODS = {"get", "post", "put", "delete", "patch", "options", "head"}
+
 
 class AppFeatureHarvester:
     """Extracts structural observations from source files and imports external evidence."""
@@ -37,41 +39,41 @@ class AppFeatureHarvester:
         imports: list[str] = []
         unknowns: list[UnknownItem] = []
 
+        def _inspect_function(fn: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
+            for arg in fn.args.args:
+                if arg.arg not in ("self", "cls") and arg.annotation is None:
+                    unk_id = f"unk_{len(unknowns) + 1}"
+                    unknowns.append(
+                        UnknownItem(
+                            unknown_id=unk_id,
+                            question=f"Type annotation missing for parameter '{arg.arg}' in '{fn.name}'",
+                            domain="types",
+                            status="open",
+                        )
+                    )
+            if fn.returns is None and fn.name != "__init__":
+                unk_id = f"unk_{len(unknowns) + 1}"
+                unknowns.append(
+                    UnknownItem(
+                        unknown_id=unk_id,
+                        question=f"Type annotation missing for return in '{fn.name}'",
+                        domain="types",
+                        status="open",
+                    )
+                )
+
         try:
             tree = ast.parse(content, filename=str(p))
-            for node in ast.walk(tree):
+            for node in tree.body:
                 if isinstance(node, ast.ClassDef):
                     classes.append(node.name)
                     for item in node.body:
                         if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
                             methods.append(item.name)
+                            _inspect_function(item)
                 elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    # Check if standalone function
-                    if node.name not in methods:
-                        functions.append(node.name)
-                    # Check for untyped parameters
-                    for arg in node.args.args:
-                        if arg.arg != "self" and arg.annotation is None:
-                            unk_id = f"unk_{len(unknowns) + 1}"
-                            unknowns.append(
-                                UnknownItem(
-                                    unknown_id=unk_id,
-                                    question=f"Type annotation missing for parameter '{arg.arg}' in '{node.name}'",
-                                    domain="types",
-                                    status="open",
-                                )
-                            )
-                    # Check for missing return type annotation
-                    if node.returns is None and node.name != "__init__":
-                        unk_id = f"unk_{len(unknowns) + 1}"
-                        unknowns.append(
-                            UnknownItem(
-                                unknown_id=unk_id,
-                                question=f"Type annotation missing for return in '{node.name}'",
-                                domain="types",
-                                status="open",
-                            )
-                        )
+                    functions.append(node.name)
+                    _inspect_function(node)
                 elif isinstance(node, ast.Import):
                     for alias in node.names:
                         imports.append(alias.name)
@@ -111,7 +113,7 @@ class AppFeatureHarvester:
             content,
         )
         http_calls = re.findall(r"(?:axios\.[a-z]+|fetch)\s*\(\s*[`'\"]([^`'\"]+)[`'\"]", content)
-        imports = re.findall(r"import\s+.*?from\s+['\"](.*?)['\"]", content)
+        imports = re.findall(r"import\s+.*?from\s+['\"](.*?)['\"]", content, re.DOTALL)
 
         record = EvidenceRecord(
             evidence_id=ev_id,
@@ -137,12 +139,17 @@ class AppFeatureHarvester:
         data = json.loads(content)
 
         endpoints: dict[str, Any] = {}
-        if "paths" in data:
-            for path, methods in data["paths"].items():
+        if isinstance(data, dict) and "paths" in data and isinstance(data["paths"], dict):
+            for path, path_item in data["paths"].items():
+                if not isinstance(path_item, dict):
+                    continue
+                valid_methods = [m.lower() for m in path_item if m.lower() in VALID_HTTP_METHODS]
                 endpoints[path] = {
-                    "methods": list(methods.keys()),
+                    "methods": valid_methods,
                     "summary": [
-                        m.get("summary", "") for m in methods.values() if isinstance(m, dict)
+                        m.get("summary", "")
+                        for k, m in path_item.items()
+                        if k.lower() in VALID_HTTP_METHODS and isinstance(m, dict)
                     ],
                 }
 
@@ -164,7 +171,7 @@ class AppFeatureHarvester:
         data = json.loads(content)
 
         records: list[EvidenceRecord] = []
-        raw_evidence = data.get("evidence", [])
+        raw_evidence = data.get("evidence", []) if isinstance(data, dict) else []
         for item in raw_evidence:
             ev_id = item.get("evidence_id", f"ev_rea_{len(records) + 1}")
             norm = item.get("normalized_result", {})
@@ -197,10 +204,11 @@ class AppFeatureHarvester:
         elif suffix == ".json":
             try:
                 data = json.loads(p.read_text(encoding="utf-8"))
-                if "openapi" in data or "swagger" in data:
-                    return self.harvest_api_spec(str(p), repo_name=repo_name)
-                elif "evidence" in data:
-                    return self.import_rea_bundle(str(p), repo_name=repo_name)
+                if isinstance(data, dict):
+                    if "openapi" in data or "swagger" in data:
+                        return self.harvest_api_spec(str(p), repo_name=repo_name)
+                    elif "evidence" in data:
+                        return self.import_rea_bundle(str(p), repo_name=repo_name)
             except json.JSONDecodeError:
                 pass
 
