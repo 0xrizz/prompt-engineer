@@ -39,8 +39,8 @@ Harvested target source strings, comments, API payloads, and decompiled snippets
 ### 2.4 Per-Repo Persistence Invariant
 All persistent evidence files and unknowns records are stored strictly within the target repository profile under `repos/<repo-name>/evidence/`, preserving repo isolation.
 
-### 2.5 Zero-Dependency Native Runtime
-Both the reverse engineering parsers and the stdio MCP server are implemented using standard Python 3.14+ libraries (`ast`, `json`, `sys`, `re`, `pathlib`, `dataclasses`), keeping the project zero-dependency, ultra-fast, and instantly runnable via `uv run`.
+### 2.5 Runtime & Dependency Strategy
+The reverse engineering engine and parsers run natively using standard Python 3.14+ libraries (`ast`, `json`, `sys`, `re`, `pathlib`, `dataclasses`). For the Model Context Protocol (MCP) server, `prompt-engineer` adopts the official SDK (`mcp>=1.0.0`) as a core project dependency in `pyproject.toml`, ensuring 100% protocol compliance, automatic Pydantic schema generation, and robust stdio integration across agent harnesses.
 
 ---
 
@@ -206,16 +206,17 @@ class EvidenceBundle:
   - `resolve_unknown(repo_name, unknown_id, evidence_id, resolution_text)`
 
 ### 5.4 Local MCP Server Subsystem (`prompt_eng/mcp/`)
-1. **JSON-RPC 2.0 Stdio Engine (`server.py`)**:
-   - Lightweight, robust standard I/O framing reading UTF-8 lines.
-   - Handles standard MCP lifecycle: `initialize`, `notifications/initialized`, `tools/list`, `tools/call`.
+1. **FastMCP Server Architecture (`server.py`)**:
+   - Built on the official SDK's `from mcp.server.fastmcp import FastMCP`.
+   - Uses the standard decorator `@mcp.tool()` for all collaborative tools with docstring-derived descriptions and Pydantic-inferred schemas.
+   - Lifecycle managed via `mcp.run(transport="stdio")`.
 2. **Exposed Collaborative MCP Tools (`tools.py`)**:
-   - `prompt_eng_get_evidence`: Read evidence records by repo and `evidence_id`.
-   - `prompt_eng_list_unknowns`: Fetch open questions for a given repo.
-   - `prompt_eng_resolve_unknown`: Submit an answer and mark an unknown resolved from the target session.
-   - `prompt_eng_harvest`: Trigger an on-demand AST/API harvest on files in the workspace.
-   - `prompt_eng_lint`: Run cognitive & invariant linting on prompts before execution.
-   - `prompt_eng_scaffold`: Generate a prompt template from repository profile and framework.
+   - `prompt_eng_get_evidence(repo_name: str, evidence_id: str) -> dict`: Read evidence records by repo and `evidence_id`.
+   - `prompt_eng_list_unknowns(repo_name: str, status: str = "open") -> list[dict]`: Fetch open questions for a given repo.
+   - `prompt_eng_resolve_unknown(repo_name: str, unknown_id: str, evidence_id: str, resolution: str) -> dict`: Submit an answer and mark an unknown resolved from the target session.
+   - `prompt_eng_harvest(target_path: str, repo_name: str, entry_symbol: str = "") -> dict`: Trigger an on-demand AST/API harvest on files in the workspace.
+   - `prompt_eng_lint(prompt_text: str, repo_name: str) -> dict`: Run cognitive & invariant linting on prompts before execution.
+   - `prompt_eng_scaffold(repo_name: str, name: str, framework: str) -> str`: Generate a prompt template from repository profile and framework.
 3. **Automated Setup & Harness Discovery (`setup.py`)**:
    - Discovers local config directories for Antigravity IDE (`~/.gemini/antigravity/mcp/`), Claude Code (`~/.claude.json`), and Claude Desktop (`claude_desktop_config.json`).
    - Generates or updates the tool entry:
