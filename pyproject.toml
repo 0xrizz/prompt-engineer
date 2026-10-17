@@ -8,7 +8,9 @@ version = "4.0.0"
 description = "Centralized Prompt Engineering Studio & Multi-Repo Hub"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "mcp>=1.0.0",
+]
 
 [project.scripts]
 prompt-eng = "prompt_eng.cli:main"
