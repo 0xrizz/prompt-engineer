@@ -116,46 +116,40 @@ from typing import Any
 
 @dataclass
 class EvidenceRecord:
-  evidence_id: str  # Unique ID e.g. "ev_6a8f1b92"
-  target_path: str  # Relative target path or session identifier
-  target_sha256: str  # SHA-256 integrity hash of source material
-  facet: str  # e.g., "ast-boundary", "api-surface", "agent-trajectory", "prompt-pattern"
-  coverage: dict[
-      str, str
-  ]  # {"scope": "module|subsystem|full", "status": "complete|unknown|truncated"}
-  provenance: dict[
-      str, Any
-  ]  # {"untrusted_content": True, "source": "target_code"}
-  observations: dict[
-      str, Any
-  ]  # Structured facts (classes, routes, calls, schemas)
-  limitations: list[str] = field(
-      default_factory=list
-  )  # Explicit caveats (e.g. "static AST only, no runtime")
-  created_at: str = ""
+    evidence_id: str  # Unique ID e.g. "ev_6a8f1b92"
+    target_path: str  # Relative target path or session identifier
+    target_sha256: str  # SHA-256 integrity hash of source material
+    facet: str  # e.g., "ast-boundary", "api-surface", "agent-trajectory", "prompt-pattern"
+    coverage: dict[
+        str, str
+    ]  # {"scope": "module|subsystem|full", "status": "complete|unknown|truncated"}
+    provenance: dict[str, Any]  # {"untrusted_content": True, "source": "target_code"}
+    observations: dict[str, Any]  # Structured facts (classes, routes, calls, schemas)
+    limitations: list[str] = field(
+        default_factory=list
+    )  # Explicit caveats (e.g. "static AST only, no runtime")
+    created_at: str = ""
 ```
 
 ### 4.2 `UnknownItem`
 ```python
 @dataclass
 class UnknownItem:
-  unknown_id: str  # Unique ID e.g. "unk_1"
-  question: str  # Unanswered query (e.g. "How does token refresh work?")
-  domain: (
-      str  # e.g. "auth", "database", "ui-state", "network", "business-logic"
-  )
-  status: str = "open"  # "open", "resolved", "hypothesized"
-  hypothesis: str | None = None
-  resolution_evidence_id: str | None = None
+    unknown_id: str  # Unique ID e.g. "unk_1"
+    question: str  # Unanswered query (e.g. "How does token refresh work?")
+    domain: str  # e.g. "auth", "database", "ui-state", "network", "business-logic"
+    status: str = "open"  # "open", "resolved", "hypothesized"
+    hypothesis: str | None = None
+    resolution_evidence_id: str | None = None
 ```
 
 ### 4.3 `EvidenceBundle`
 ```python
 @dataclass
 class EvidenceBundle:
-  repo_name: str
-  records: list[EvidenceRecord] = field(default_factory=list)
-  unknowns: list[UnknownItem] = field(default_factory=list)
+    repo_name: str
+    records: list[EvidenceRecord] = field(default_factory=list)
+    unknowns: list[UnknownItem] = field(default_factory=list)
 ```
 
 ---

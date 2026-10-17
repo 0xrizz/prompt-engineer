@@ -319,18 +319,17 @@ def lint_prompt(
         ev_matches = re.findall(r"\b(ev_[a-zA-Z0-9_]+)\b", text)
         if ev_matches:
             ev_dir = Path(repos_root) / profile.name / "evidence"
-            if ev_dir.exists():
-                for ev_id in sorted(set(ev_matches)):
-                    ev_file = ev_dir / f"{ev_id}.json"
-                    if not ev_file.exists():
-                        issues.append(
-                            LintIssue(
-                                severity="WARNING",
-                                rule_id="WARN-EVIDENCE-DANGLING",
-                                message=f"Prompt cites Evidence ID '{ev_id}' which does not exist in repo '{profile.name}' evidence ledger.",
-                                suggestion=f"Verify evidence ID '{ev_id}' or run 'prompt-eng harvest' to capture target evidence.",
-                            )
+            for ev_id in sorted(set(ev_matches)):
+                ev_file = ev_dir / f"{ev_id}.json"
+                if not ev_file.exists():
+                    issues.append(
+                        LintIssue(
+                            severity="WARNING",
+                            rule_id="WARN-EVIDENCE-DANGLING",
+                            message=f"Prompt cites Evidence ID '{ev_id}' which does not exist in repo '{profile.name}' evidence ledger.",
+                            suggestion=f"Verify evidence ID '{ev_id}' or run 'prompt-eng harvest' to capture target evidence.",
                         )
+                    )
 
     # 4. Rubric & Vague Language Checks (WARNING)
     vague_matches = [

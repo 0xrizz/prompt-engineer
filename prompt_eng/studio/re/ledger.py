@@ -30,8 +30,11 @@ class EvidenceLedger:
         p = self._evidence_dir(repo_name) / f"{evidence_id}.json"
         if not p.exists():
             return None
-        data = json.loads(p.read_text(encoding="utf-8"))
-        return EvidenceRecord.from_dict(data)
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            return EvidenceRecord.from_dict(data)
+        except (json.JSONDecodeError, KeyError):  # fmt: skip
+            return None
 
     def list_evidence(self, repo_name: str) -> list[EvidenceRecord]:
         d = self._evidence_dir(repo_name)
@@ -40,7 +43,7 @@ class EvidenceLedger:
             try:
                 data = json.loads(f.read_text(encoding="utf-8"))
                 records.append(EvidenceRecord.from_dict(data))
-            except json.JSONDecodeError, KeyError:
+            except (json.JSONDecodeError, KeyError):  # fmt: skip
                 continue
         return records
 

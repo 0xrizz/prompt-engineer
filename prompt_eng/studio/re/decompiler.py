@@ -15,8 +15,9 @@ class PromptDecompiler:
         # 1. Persona & Tone extraction
         persona = "Expert Analyst & Systems Architect"
         for line in lines[:5]:
-            if line.lower().startswith(("you are", "i am", "as a")):
-                persona = line
+            clean_line = re.sub(r"^[#*_]+\s*", "", line)
+            if clean_line.lower().startswith(("you are", "i am", "as a")):
+                persona = clean_line
                 break
 
         # 2. Constraints extraction
@@ -25,7 +26,7 @@ class PromptDecompiler:
             if re.search(
                 r"\b(must|ensure|never|do not|cannot|always|prohibit)\b", line, re.IGNORECASE
             ):
-                constraints.append(line.lstrip("-*1234567890. "))
+                constraints.append(re.sub(r"^[-*•\d.]+\s*", "", line))
 
         # 3. Steps extraction
         steps: list[str] = []

@@ -23,6 +23,18 @@ def test_evidence_record_serialization():
     assert restored.observations == rec.observations
 
 
+def test_evidence_record_defaults():
+    rec = EvidenceRecord("ev_1", "path", "sha", "facet")
+    assert rec.evidence_id == "ev_1"
+    assert rec.target_path == "path"
+    assert rec.target_sha256 == "sha"
+    assert rec.facet == "facet"
+    assert rec.coverage == {"scope": "module", "status": "complete"}
+    assert rec.provenance == {"untrusted_content": True, "source": "target_code"}
+    assert rec.observations == {}
+    assert rec.created_at
+
+
 def test_unknown_item_serialization():
     unk = UnknownItem(
         unknown_id="unk_1",

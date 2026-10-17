@@ -444,6 +444,7 @@ def main(argv: list[str] | None = None, repos_dir: Path | str | None = None) -> 
                 "context": score.context,
                 "completeness": score.completeness,
                 "structure": score.structure,
+                "cognitive": score.cognitive,
                 "overall": score.overall,
             }
 
@@ -676,6 +677,7 @@ def main(argv: list[str] | None = None, repos_dir: Path | str | None = None) -> 
                     "context": score.context,
                     "completeness": score.completeness,
                     "structure": score.structure,
+                    "cognitive": score.cognitive,
                     "overall": score.overall,
                 },
             }

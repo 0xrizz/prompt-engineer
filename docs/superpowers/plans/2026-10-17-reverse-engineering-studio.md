@@ -145,8 +145,12 @@ class EvidenceRecord:
     target_path: str
     target_sha256: str
     facet: str
-    coverage: dict[str, str] = field(default_factory=lambda: {"scope": "module", "status": "complete"})
-    provenance: dict[str, Any] = field(default_factory=lambda: {"untrusted_content": True, "source": "target_code"})
+    coverage: dict[str, str] = field(
+        default_factory=lambda: {"scope": "module", "status": "complete"}
+    )
+    provenance: dict[str, Any] = field(
+        default_factory=lambda: {"untrusted_content": True, "source": "target_code"}
+    )
     observations: dict[str, Any] = field(default_factory=dict)
     limitations: list[str] = field(default_factory=list)
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
@@ -354,7 +358,7 @@ class EvidenceLedger:
             try:
                 data = json.loads(f.read_text(encoding="utf-8"))
                 records.append(EvidenceRecord.from_dict(data))
-            except (json.JSONDecodeError, KeyError):
+            except json.JSONDecodeError, KeyError:
                 continue
         return records
 
@@ -678,7 +682,10 @@ class AppFeatureHarvester:
         c_hash = self._hash_content(content)
         ev_id = self._make_evidence_id(c_hash, "js-boundary")
 
-        exports = re.findall(r"export\s+(?:default\s+)?(?:async\s+)?(?:function|class|const|let)\s+([A-Za-z0-9_]+)", content)
+        exports = re.findall(
+            r"export\s+(?:default\s+)?(?:async\s+)?(?:function|class|const|let)\s+([A-Za-z0-9_]+)",
+            content,
+        )
         http_calls = re.findall(r"(?:axios\.[a-z]+|fetch)\s*\(\s*[`'\"]([^`'\"]+)[`'\"]", content)
         imports = re.findall(r"import\s+.*?from\s+['\"](.*?)['\"]", content)
 
@@ -710,7 +717,9 @@ class AppFeatureHarvester:
             for path, methods in data["paths"].items():
                 endpoints[path] = {
                     "methods": list(methods.keys()),
-                    "summary": [m.get("summary", "") for m in methods.values() if isinstance(m, dict)],
+                    "summary": [
+                        m.get("summary", "") for m in methods.values() if isinstance(m, dict)
+                    ],
                 }
 
         record = EvidenceRecord(
@@ -733,7 +742,7 @@ class AppFeatureHarvester:
         records: list[EvidenceRecord] = []
         raw_evidence = data.get("evidence", [])
         for item in raw_evidence:
-            ev_id = item.get("evidence_id", f"ev_rea_{len(records)+1}")
+            ev_id = item.get("evidence_id", f"ev_rea_{len(records) + 1}")
             norm = item.get("normalized_result", {})
             symbols = norm.get("symbols", [])
             calls = norm.get("calls", [])
@@ -795,7 +804,13 @@ from .harvester import AppFeatureHarvester
 from .ledger import EvidenceLedger
 from .models import EvidenceBundle, EvidenceRecord, UnknownItem
 
-__all__ = ["AppFeatureHarvester", "EvidenceBundle", "EvidenceLedger", "EvidenceRecord", "UnknownItem"]
+__all__ = [
+    "AppFeatureHarvester",
+    "EvidenceBundle",
+    "EvidenceLedger",
+    "EvidenceRecord",
+    "UnknownItem",
+]
 ```
 
 - [ ] **Step 4: Run test to verify it passes**
@@ -850,7 +865,10 @@ Conclusion: System operational.
     result = decompiler.decompile_output(sample_output, repo_name="demo-repo")
     assert result["persona"] != ""
     assert len(result["constraints"]) >= 1
-    assert "never exceed" in result["constraints"][0].lower() or "connection" in result["constraints"][0].lower()
+    assert (
+        "never exceed" in result["constraints"][0].lower()
+        or "connection" in result["constraints"][0].lower()
+    )
     assert len(result["steps"]) >= 2
     assert "efre_scaffold" in result or "candidate_prompt" in result
 
@@ -908,7 +926,9 @@ class PromptDecompiler:
         # 2. Constraints extraction
         constraints: list[str] = []
         for line in lines:
-            if re.search(r"\b(must|ensure|never|do not|cannot|always|prohibit)\b", line, re.IGNORECASE):
+            if re.search(
+                r"\b(must|ensure|never|do not|cannot|always|prohibit)\b", line, re.IGNORECASE
+            ):
                 constraints.append(line.lstrip("-*1234567890. "))
 
         # 3. Steps extraction
@@ -922,9 +942,17 @@ class PromptDecompiler:
             f"## Context & Repository\nTarget repository: {repo_name}\n"
             f"Reconstructed from verified model output.\n\n"
             f"## Invariant Constraints\n"
-            + ("\n".join(f"- {c}" for c in constraints[:5]) if constraints else "- Ensure strict behavioral adherence.")
+            + (
+                "\n".join(f"- {c}" for c in constraints[:5])
+                if constraints
+                else "- Ensure strict behavioral adherence."
+            )
             + "\n\n## Methodology & Steps\n"
-            + ("\n".join(f"{i+1}. {s}" for i, s in enumerate(steps[:5])) if steps else "1. Execute the primary objective.")
+            + (
+                "\n".join(f"{i + 1}. {s}" for i, s in enumerate(steps[:5]))
+                if steps
+                else "1. Execute the primary objective."
+            )
             + "\n\n## Output Expectation\nProduce output matching the verified schema and constraints without extraneous commentary."
         )
 
@@ -951,7 +979,9 @@ class PromptDecompiler:
             f"## Failure Gate & Recovery Policy\n"
         )
         if errors:
-            adr_p_prompt += "Avoid observed failure modes:\n" + "\n".join(f"- {e}" for e in errors[:3]) + "\n\n"
+            adr_p_prompt += (
+                "Avoid observed failure modes:\n" + "\n".join(f"- {e}" for e in errors[:3]) + "\n\n"
+            )
         else:
             adr_p_prompt += "Verify all invariant gates pass before terminating.\n\n"
 
@@ -1169,7 +1199,10 @@ Add rule functions:
 1. `WARN-UNRESOLVED-UNKNOWNS`:
    ```python
    # Check if prompt contains open unknowns without fallback
-   if re.search(r"-\s*\[\s*\]\s*unk_", prompt_text, re.IGNORECASE) or "open unknowns" in prompt_text.lower():
+   if (
+       re.search(r"-\s*\[\s*\]\s*unk_", prompt_text, re.IGNORECASE)
+       or "open unknowns" in prompt_text.lower()
+   ):
        results.append(
            LintResult(
                rule_id="WARN-UNRESOLVED-UNKNOWNS",
@@ -1356,7 +1389,13 @@ def create_mcp_server(repos_root: Path | str = "repos") -> FastMCP:
         except Exception:
             profile = RepoProfile(name=repo_name, path=f"/tmp/{repo_name}")
         results = lint_prompt(prompt_text, profile)
-        return json.dumps([{"rule_id": r.rule_id, "severity": r.severity.value, "message": r.message} for r in results], indent=2)
+        return json.dumps(
+            [
+                {"rule_id": r.rule_id, "severity": r.severity.value, "message": r.message}
+                for r in results
+            ],
+            indent=2,
+        )
 
     @mcp.tool()
     def prompt_eng_scaffold(repo_name: str, name: str, framework: str = "efre") -> str:
@@ -1473,7 +1512,9 @@ def test_cli_harvest_python_file(tmp_path: Path, capsys: pytest.CaptureFixture):
 
 
 def test_cli_decompile_output(capsys: pytest.CaptureFixture):
-    code = main(["decompile", "You must always validate input. Steps: 1. Parse JSON", "--repo", "cli-test"])
+    code = main(
+        ["decompile", "You must always validate input. Steps: 1. Parse JSON", "--repo", "cli-test"]
+    )
     assert code == 0
     captured = capsys.readouterr()
     assert "Role" in captured.out or "candidate_prompt" in captured.out

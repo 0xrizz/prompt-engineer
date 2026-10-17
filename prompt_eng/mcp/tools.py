@@ -8,7 +8,7 @@ from typing import Any
 
 try:
     from mcp.server.fastmcp import FastMCP
-except ImportError, ModuleNotFoundError:
+except (ImportError, ModuleNotFoundError):  # fmt: skip
     from mcp.server.mcpserver import MCPServer as FastMCP
 
 from prompt_eng.models import RepoProfile
