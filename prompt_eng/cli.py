@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import dataclasses
+import json
 import sys
 from pathlib import Path
 
@@ -89,7 +91,7 @@ def _normalize_framework(val: str) -> str:
     return _ALIAS_MAP.get(cleaned, cleaned)
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, repos_dir: Path | str | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="prompt-eng",
         description="Centralized Prompt Engineering Studio & Multi-Repo Hub CLI",
@@ -281,7 +283,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     app_root = Path(__file__).resolve().parent.parent
-    repos_dir = app_root / "repos"
+    repos_dir = Path(repos_dir) if repos_dir is not None else app_root / "repos"
 
     if args.command == "scan":
         dev_root = Path(args.root)
@@ -325,9 +327,6 @@ def main(argv: list[str] | None = None) -> int:
                 args.repo, session_id=args.session, file_path=file_path
             )
             if args.format == "json":
-                import dataclasses
-                import json
-
                 print(json.dumps(dataclasses.asdict(summary), indent=2))
             else:
                 print(render_session_summary_markdown(summary))
@@ -544,8 +543,6 @@ def main(argv: list[str] | None = None) -> int:
             min_score=args.min_score,
         )
         if args.json:
-            import json
-
             print(json.dumps(matches, indent=2))
             return 0
 
@@ -618,13 +615,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.out:
             out_p = Path(args.out)
             out_p.parent.mkdir(parents=True, exist_ok=True)
-            import json
-
             out_p.write_text(json.dumps(bundle.to_dict(), indent=2), encoding="utf-8")
 
         if args.json:
-            import json
-
             print(json.dumps(bundle.to_dict(), indent=2))
             return 0
 

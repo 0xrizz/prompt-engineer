@@ -94,7 +94,7 @@ def test_cli_decompile_from_session(capsys: pytest.CaptureFixture):
         assert "Primary Mission: Fix race condition" in captured.out
 
 
-def test_cli_decompile_scaffold(tmp_path: Path, capsys: pytest.CaptureFixture):
+def test_cli_decompile_scaffold(capsys: pytest.CaptureFixture):
     # We test running decompile with --scaffold
     code = main(
         [
@@ -112,7 +112,7 @@ def test_cli_decompile_scaffold(tmp_path: Path, capsys: pytest.CaptureFixture):
     assert "Saved decompiled" in captured.out or "test-decompile-prompt" in captured.out
 
 
-def test_cli_mcp_start(capsys: pytest.CaptureFixture):
+def test_cli_mcp_start():
     with patch("prompt_eng.cli.run_mcp_server") as mock_run:
         code = main(["mcp", "start"])
         assert code == 0
@@ -143,19 +143,31 @@ def test_cli_scaffold_with_evidence_and_unknowns(tmp_path: Path, capsys: pytest.
             "--stdout",
             "--evidence",
             "--unknowns",
-        ]
+        ],
+        repos_dir=tmp_path,
     )
     assert code == 0
     captured = capsys.readouterr()
     assert "efre-test" in captured.out
+    assert "ev_scaff_1" in captured.out
+    assert "TLS termination" in captured.out
 
 
-def test_cli_lint_with_flags(capsys: pytest.CaptureFixture):
+def test_cli_lint_with_flags(tmp_path: Path, capsys: pytest.CaptureFixture):
+    ledger = EvidenceLedger(repos_root=tmp_path)
+    ledger.add_unknown("cli-test", question="Is TLS termination supported?", domain="net")
+
     sample_prompt = """## Role
 You are an expert engineer.
 ## Task
 Implement feature.
 """
-    code = main(["lint", sample_prompt, "--repo", "cli-test", "--evidence", "--unknowns"])
-    # Should run lint cleanly without throwing argument error
-    assert code in (0, 1)
+    code = main(
+        ["lint", sample_prompt, "--repo", "cli-test", "--evidence", "--unknowns"],
+        repos_dir=tmp_path,
+    )
+    assert code == 0
+    captured = capsys.readouterr()
+    assert "INFO-UNREFERENCED-UNKNOWN" in captured.out
+    assert "INFO-NO-EVIDENCE-RECORDED" in captured.out
+    assert "unk_1" in captured.out
