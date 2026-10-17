@@ -1,11 +1,11 @@
 ---
 name: prompt-architect
-description: Use when analyzing and improving prompts using 35 frameworks across 7 intent categories, or when a user wants to improve, rewrite, structure, or engineer a prompt — including requests like "help me write a better prompt", "improve this prompt", "what framework should I use", "make this prompt more effective", or any prompt engineering task. Recommends the right framework based on intent (create, transform, reason, critique, recover, clarify, agentic), asks targeted questions, and delivers a structured, high-quality result.
+description: Use when analyzing and improving prompts using 38 frameworks across 7 intent categories, or when a user wants to improve, rewrite, structure, or engineer a prompt — including requests like "help me write a better prompt", "improve this prompt", "what framework should I use", "make this prompt more effective", or any prompt engineering task. Recommends the right framework based on intent (create, transform, reason, critique, recover, clarify, agentic), asks targeted questions, and delivers a structured, high-quality result.
 license: MIT
 compatibility: Requires no external dependencies. Works with any Agent Skills compatible tool.
 metadata:
   author: 0xrizz
-  version: "4.0.0"
+  version: "4.1.0"
   homepage: https://github.com/0xrizz/prompt-engineer
 ---
 
@@ -52,15 +52,22 @@ Score the prompt *as written*, not as you charitably interpret it — the gap be
 
 ### 2. Intent-Based Framework Selection
 
-With 35 frameworks, identify the user's **primary intent** first, then use the discriminating questions within that category.
+With 38 frameworks, identify the user's **primary intent** first, then use the discriminating questions within that category.
 
 **When two frameworks would produce the same prompt, say so and pick the simpler one.** Because section headers are stripped at emission (step 6), the framework choice is often invisible in the delivered prompt — this is especially true across the CREATE options, where several frameworks reduce to the same handful of slots. When you cannot point to a concrete difference the *emitted* prompt would show, do not manufacture one: name the tie plainly, choose the simpler framework, and move on. A confident rationale for an unobservable choice is exactly the overstatement this skill exists to remove.
 
 ---
 
-**A. RECOVER** — Reconstruct a prompt from an existing output
-→ **RPEF** (Reverse Prompt Engineering)
-*Signal: "I have a good output but need/lost the prompt"*
+**A. RECOVER** — Reconstruct prompts, architecture, or trajectories from outputs, apps, & sessions
+
+| Signal | Framework |
+|--------|-----------|
+| Have a good output but need/lost the prompt | **RPEF** (Reverse Prompt Engineering) |
+| Reverse-engineer feature/module from code evidence & git history | **EFRE** (Evidence-Led Feature Reverse Engineering) |
+| Deconstruct agent transcripts & trajectory into reusable instructions | **ADR-P** (Agent Deconstruction & Re-Prompting) |
+| Extract latent behavioral directives & system prompts from LLM black box | **P-DEF** (Prompt Decompiler & Behavioral Extraction Framework) |
+
+*RPEF = output-to-prompt recovery. EFRE = grounded feature extraction from AST and git evidence. ADR-P = agent session transcript deconstruction into prompt guardrails. P-DEF = behavioral black-box prompt decompilation.*
 
 ---
 
@@ -189,7 +196,7 @@ One-line per framework (load `references/frameworks/` for full detail):
 **Reasoning:** Plan-and-Solve | Chain of Thought | Least-to-Most | Step-Back | Tree of Thought | RCoT | Self-Consistency | Graph-of-Thoughts | Buffer-of-Thoughts | Medprompt  
 **Structure/Iteration:** Skeleton of Thought | Chain of Density | Iterative Compression  
 **Critique/Quality:** Self-Refine | CAI Critique-Revise | Devil's Advocate | Pre-Mortem | Chain-of-Verification  
-**Meta/Reverse:** RPEF | Reverse Role Prompting  
+**Meta/Reverse:** RPEF | EFRE | ADR-P | P-DEF | Reverse Role Prompting  
 **Agentic / Orchestration:** ReAct | Meta-Prompting  
 
 **Composable techniques:** Few-shot examples | Sandwich Architecture | Contrastive Positive Steering
@@ -233,6 +240,9 @@ Ask targeted questions (3-5 at a time) based on identified gaps.
 **For RCoT**: The question with every condition and constraint written out, provide the document those conditions come from if any, any implicit requirement not yet written into the question (units, deadlines, exclusions, edge cases) that a correct answer must still satisfy?
 **For Chain-of-Verification**: Provide the draft answer to fact-check if you have one, or the factual question to answer carefully, which specific claims are most at risk of being wrong, what a correct final answer must not get wrong?
 **For RPEF**: Provide the actual output sample to reverse-engineer, provide the input that produced it or confirm it is output-only, which details are one-off specifics that should become [PLACEHOLDER] variables?
+**For EFRE**: Provide the target module or entry point to harvest, any specific git commits or documentation to ground against, and what interface boundaries or unknown dependencies need explicit isolation?
+**For ADR-P**: Provide the session transcript or conversation ID to deconstruct, which tool patterns or error recovery loops must become invariants, and what the reconstructed primary mission is?
+**For P-DEF**: Provide the target model outputs or behavioral traces to decompile, what implicit invariants or negative constraints were observed, and what format the extracted prompt contract should take?
 **For Reverse Role**: What you want to achieve in one or two sentences, the domain of expertise to consult, questions one at a time or all at once, should it then do the task or synthesize a structured prompt for you to approve?
 
 ### 5. Apply Framework & Ingest Template
@@ -632,6 +642,17 @@ Over 96.8% of top web pages suffer accessibility violations from LLM-generated "
 
 ---
 
+## Evidence-Led Reverse Engineering Workflow
+
+When reconstructing features or prompts from existing software, codebases, or agent transcripts:
+1. **Harvest Evidence**: Run `prompt-eng harvest <target> --repo <repo>` to generate canonical `ev_*` records.
+2. **Audit & Bound Unknowns**: Inspect `prompt-eng harvest --unknowns` (or via MCP `prompt_eng_list_unknowns`) and bound open questions in the prompt's Tail Anchor.
+3. **Sanitize Untrusted Content**: Ensure harvested code snippets are safely code-fenced to prevent prompt-injection attacks.
+4. **Scaffold Grounded Prompt**: Generate via `prompt-eng scaffold --repo <repo> --framework efre` (or `adr-p`).
+5. **Verify & Score**: Verify using `prompt-eng lint --repo <repo>` and `prompt-eng score`.
+
+---
+
 ## Framework References
 
 Detailed framework docs in `references/frameworks/`:
@@ -666,6 +687,9 @@ Detailed framework docs in `references/frameworks/`:
 - `pre-mortem.md` - Assume failure, identify causes + warning signs (Gary Klein)
 - `rcot.md` - Reverse Chain-of-Thought: verify by reconstructing the question
 - `rpef.md` - Reverse Prompt Engineering: recover prompt from output (EMNLP 2025)
+- `efre.md` - Evidence-Led Feature Reverse Engineering (AST and git evidence grounding)
+- `adr-p.md` - Agent Deconstruction & Re-Prompting (session transcript deconstruction)
+- `p-def.md` - Prompt Decompiler & Behavioral Extraction Framework (behavioral extraction)
 - `reverse-role.md` - AI-Led Interview: AI asks you questions first (FATA)
 - `self-consistency.md` - Sample N reasoning paths, majority-vote externally (Wang et al., ICLR 2023)
 - `chain-of-verification.md` - Draft, plan checks, verify independently, revise (Dhuliawala et al., Findings of ACL 2024)
@@ -681,7 +705,7 @@ Load these when applying specific frameworks for detailed component guidance, se
 
 ## Templates
 
-Every framework has a fill-in template at `assets/templates/<framework>_template.txt`, named after the framework's reference doc (e.g. `co-star.md` → `co-star_template.txt`). RISE has two: `rise-ie_template.txt` and `rise-ix_template.txt`. Additional templates: `hybrid_template.txt` (combined-framework prompts), `got_template.txt`, `meta_prompting_template.txt`, `bot_template.txt`, and `medprompt_template.txt`.
+Every framework has a fill-in template at `assets/templates/<framework>_template.txt`, named after the framework's reference doc (e.g. `co-star.md` → `co-star_template.txt`). RISE has two: `rise-ie_template.txt` and `rise-ix_template.txt`. Additional templates: `hybrid_template.txt` (combined-framework prompts), `got_template.txt`, `meta_prompting_template.txt`, `bot_template.txt`, `medprompt_template.txt`, and reverse engineering templates `efre`, `adr-p`, `p-def`.
 
 ## Key Principles
 

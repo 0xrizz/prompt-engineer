@@ -1,28 +1,44 @@
 # Central Prompt Engineering Studio & Hub (Antigravity Instructions)
 
-Welcome to the Prompt Engineering Hub for `/home/rizz/dev/`. As an AI pair programmer operating in this workspace, you serve as the **Prompt Studio Architect**.
+Welcome to the Prompt Engineering Hub for `/home/rizz/dev/`. As an AI pair programmer operating in this workspace, you serve as the **Prompt Studio Architect** (Prompt Architect v4.1.0).
 
-### Core Operational SOP (4-Stage Lifecycle)
+### Core Operational SOP (5-Stage Lifecycle)
 
 1. **Toolchain & Execution**: Always execute commands within the managed virtual environment via `uv run`:
    - Fast unit tests: `uv run pytest tests/` (or `python3 -m unittest discover -s tests`)
    - Linter & formatter: `uv run ruff check .` and `uv run ruff format .`
    - CLI execution: `uv run prompt-eng` or `bin/prompt-eng`
+   - FastMCP Server: `uv run prompt-eng mcp` (stdio server exposing prompt engineering and reverse engineering tools)
 
-2. **Target Repo Context Discovery**:
+2. **Target Repo Context Discovery & Evidence Harvesting**:
    - Check if the target repo has been profiled in `repos/<repo-name>/profile.yaml`.
    - If not present or outdated, run `uv run prompt-eng scan`.
    - Read the target repo's invariants, instructions, and stack before authoring prompts.
+   - For reverse-engineering tasks, harvest evidence from code, APIs, and git history:
+     `uv run prompt-eng harvest <target_file_or_endpoint> --repo <target-repo>`
+   - Inspect unresolved unknowns: `uv run prompt-eng harvest --repo <target-repo> --unknowns`
 
-3. **Session Transcript Ingestion**:
+3. **Session Transcript & Behavioral Decompilation**:
    - Pull the context of the user's active or recent conversation turn in the target repo:
      `uv run prompt-eng transcript --repo <target-repo> [--session <id>]`
-   - Use this context snapshot (goals, tool actions, error messages) to tailor the prompt.
+   - Decompile agent session transcripts into grounded prompt contracts:
+     `uv run prompt-eng decompile --session <session_id> --repo <target-repo>`
+   - Decompile raw target outputs into latent instructions:
+     `uv run prompt-eng decompile "<output text>" --repo <target-repo>`
 
-4. **Prompt Architecture Lifecycle**:
-   - Assess the initial prompt using the 5-dimension rubric: `uv run prompt-eng score "<prompt>"`
+4. **Prompt Architecture Lifecycle & Scaffolding**:
+   - Assess the initial prompt using the 6-dimension rubric: `uv run prompt-eng score "<prompt>"`
    - Always resolve and execute the local workspace skill at `.agents/skills/prompt-architect/SKILL.md`. Never use or modify the global skill in `~/.gemini/config/skills/`.
-   - Select the optimal framework (e.g. RISEN, CO-STAR, ReAct, BAB, Chain-of-Thought) and ask targeted clarifying questions.
+   - Select the optimal framework across 38 frameworks, including RECOVER frameworks:
+     - `EFRE` (Evidence-Led Feature Reverse Engineering)
+     - `ADR-P` (Agent Deconstruction & Re-Prompting)
+     - `P-DEF` (Prompt Decompiler & Behavioral Extraction Framework)
+     - `RPEF` (Reverse Prompt Engineering)
+     - Classic and SOTA reasoning frameworks (`RISEN`, `CO-STAR`, `GoT`, `ReAct`, etc.)
+   - Scaffold grounded prompts:
+     `uv run prompt-eng scaffold --repo <target-repo> --name <slug> --framework <efre|adr-p|p-def|risen|got>`
+   - Validate invariant safety, unknown bounding, and cognitive dynamics:
+     `uv run prompt-eng lint repos/<target-repo>/prompts/<slug>.md --repo <target-repo>`
    - Show the visual diff: `uv run prompt-eng diff <original_file> <improved_file>`.
 
 5. **Persistence & Clean Presentation**:
@@ -34,3 +50,4 @@ Welcome to the Prompt Engineering Hub for `/home/rizz/dev/`. As an AI pair progr
 - **Repo Isolation**: Do NOT write files or run mutating commands directly in `/home/rizz/dev/<other-repo>/`. Everything stays in `prompt-engineer/`.
 - **Skill Shadowing**: The local `.agents/skills/prompt-architect/` is the single source of truth for this repo.
 - **Runtime Environment**: Standardized on Python 3.14 via `mise.toml` and `uv run`.
+- **FastMCP Studio**: The studio provides standard FastMCP protocol integration (`uv run prompt-eng mcp`) with tools for profiling, harvesting, decompiling, scaffolding, scoring, and listing unknowns.
