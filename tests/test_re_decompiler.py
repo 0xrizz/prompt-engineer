@@ -46,3 +46,27 @@ def test_decompile_session():
     assert "TimeoutError" in result["failure_modes"][0]
     assert "adr_p_prompt" in result
     assert "## Role & Reconstructed Goal" in result["adr_p_prompt"]
+
+
+def test_decompile_output_empty():
+    decompiler = PromptDecompiler()
+    result = decompiler.decompile_output("", repo_name="empty-repo")
+    assert result["persona"] == "Expert Analyst & Systems Architect"
+    assert result["constraints"] == []
+    assert result["steps"] == []
+    assert "- Ensure strict behavioral adherence." in result["candidate_prompt"]
+    assert "1. Execute the primary objective." in result["candidate_prompt"]
+
+
+def test_decompile_session_clean():
+    decompiler = PromptDecompiler()
+    summary = SessionSummary(
+        session_id="sess_clean",
+        repo_name="clean-repo",
+    )
+    result = decompiler.decompile_session(summary)
+    assert result["goal"] == "Execute system task"
+    assert result["tools"] == []
+    assert result["target_files"] == []
+    assert result["failure_modes"] == []
+    assert "Verify all invariant gates pass before terminating." in result["adr_p_prompt"]
