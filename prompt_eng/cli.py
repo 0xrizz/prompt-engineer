@@ -7,8 +7,11 @@ import sys
 from pathlib import Path
 
 import prompt_eng
+from prompt_eng.mcp.server import run_mcp_server
+from prompt_eng.mcp.setup import setup_mcp_harnesses
 from prompt_eng.models import (
     HarnessInfo,
+    LintIssue,
     RepoProfile,
     StackInfo,
     dump_frontmatter_markdown,
@@ -22,6 +25,9 @@ from prompt_eng.scanner import (
 from prompt_eng.studio.catalog import query_prompt_catalog
 from prompt_eng.studio.diff import compare_prompt_diff
 from prompt_eng.studio.linter import lint_prompt
+from prompt_eng.studio.re.decompiler import PromptDecompiler
+from prompt_eng.studio.re.harvester import AppFeatureHarvester
+from prompt_eng.studio.re.ledger import EvidenceLedger
 from prompt_eng.studio.scaffolder import scaffold_prompt
 from prompt_eng.studio.scorer import evaluate_rubric, render_rubric_table
 from prompt_eng.transcripts.resolver import SessionResolver, render_session_summary_markdown
@@ -51,6 +57,12 @@ FRAMEWORK_CHOICES = [
     "defensive-action",
     "graph-of-thoughts",
     "buffer-of-thoughts",
+    "efre",
+    "evidence-led",
+    "adr-p",
+    "adrp",
+    "p-def",
+    "pdef",
 ]
 
 _ALIAS_MAP = {
@@ -63,6 +75,12 @@ _ALIAS_MAP = {
     "graph_of_thoughts": "got",
     "buffer-of-thoughts": "bot",
     "buffer_of_thoughts": "bot",
+    "evidence-led": "efre",
+    "evidence_led": "efre",
+    "adrp": "adr-p",
+    "adr_p": "adr-p",
+    "pdef": "p-def",
+    "p_def": "p-def",
 }
 
 
@@ -150,6 +168,16 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Print generated prompt to stdout instead of saving file",
     )
+    p_scaffold.add_argument(
+        "--evidence",
+        action="store_true",
+        help="Inject verified evidence records from repository evidence ledger",
+    )
+    p_scaffold.add_argument(
+        "--unknowns",
+        action="store_true",
+        help="Inject open unknowns from repository evidence ledger",
+    )
 
     # lint command
     p_lint = subparsers.add_parser(
@@ -166,6 +194,16 @@ def main(argv: list[str] | None = None) -> int:
         help="Expected framework structure (SOTA reasoning: GoT, Meta-Prompting, BoT, Medprompt; Web contracts: Web-Accessible, Defensive-Action; Classic: RISEN, CO-STAR, BAB, ReAct)",
     )
     p_lint.add_argument("--strict", action="store_true", help="Fail on any warning (exit code 1)")
+    p_lint.add_argument(
+        "--evidence",
+        action="store_true",
+        help="Verify evidence grounding against repository ledger",
+    )
+    p_lint.add_argument(
+        "--unknowns",
+        action="store_true",
+        help="Check open unknowns against repository ledger",
+    )
 
     # search command
     p_search = subparsers.add_parser("search", help="Search prompt catalog across repos")
@@ -186,6 +224,56 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_save.add_argument("--content", help="Prompt body string")
     p_save.add_argument("--file", help="File containing prompt body")
+
+    # harvest command
+    p_harvest = subparsers.add_parser(
+        "harvest", help="Harvest AST interfaces, API specs, or REA bundles into evidence ledger"
+    )
+    p_harvest.add_argument("target", nargs="?", default=None, help="Target file or spec to harvest")
+    p_harvest.add_argument(
+        "--repo", default="adhoc", help="Target repository name (default: adhoc)"
+    )
+    p_harvest.add_argument("--out", help="Optional output path for evidence JSON")
+    p_harvest.add_argument("--rea-bundle", help="Optional path to REA exported bundle")
+    p_harvest.add_argument("--json", action="store_true", help="Print raw JSON output")
+
+    # decompile command
+    p_decompile = subparsers.add_parser(
+        "decompile",
+        help="Decompile LLM output text or agent session transcript into reusable prompt",
+    )
+    p_decompile.add_argument(
+        "target", nargs="?", default=None, help="Text or file path to decompile"
+    )
+    p_decompile.add_argument(
+        "--from-session", action="store_true", help="Pull transcript from target repo"
+    )
+    p_decompile.add_argument("--session", help="Session ID to decompile from")
+    p_decompile.add_argument(
+        "--repo", default="adhoc", help="Target repository name (default: adhoc)"
+    )
+    p_decompile.add_argument(
+        "--framework",
+        "-f",
+        choices=FRAMEWORK_CHOICES,
+        type=_normalize_framework,
+        default="",
+        help="Target framework (e.g. adr-p, p-def, efre)",
+    )
+    p_decompile.add_argument(
+        "--scaffold", action="store_true", help="Write directly to prompts catalog"
+    )
+    p_decompile.add_argument("--name", help="Prompt slug name (used when scaffolding)")
+
+    # mcp command
+    p_mcp = subparsers.add_parser("mcp", help="Run or configure FastMCP server")
+    p_mcp.add_argument(
+        "action",
+        nargs="?",
+        choices=["start", "setup"],
+        default="start",
+        help="MCP action: 'start' to run FastMCP stdio server, 'setup' to generate harness config (default: start)",
+    )
 
     args = parser.parse_args(argv)
     if not args.command:
@@ -327,6 +415,39 @@ def main(argv: list[str] | None = None) -> int:
             )
 
         meta, body = scaffold_prompt(profile, args.repo, args.name, args.framework)
+        ledger = EvidenceLedger(repos_root=repos_dir)
+        if args.evidence:
+            records = ledger.list_evidence(args.repo)
+            if records:
+                ev_lines = "\n".join(
+                    f"- {r.evidence_id}: {r.target_path} ({r.facet})" for r in records
+                )
+                if "<!-- Injected from evidence ledger: ev_* -->" in body:
+                    body = body.replace("<!-- Injected from evidence ledger: ev_* -->", ev_lines)
+                else:
+                    body += f"\n\n## Verified Evidence\n{ev_lines}\n"
+        if args.unknowns:
+            unknowns = ledger.list_unknowns(args.repo, status="open")
+            if unknowns:
+                unk_lines = "\n".join(
+                    f"- [ ] {u.unknown_id}: {u.question} ({u.domain})" for u in unknowns
+                )
+                if "<!-- Injected unknowns: unk_* -->" in body:
+                    body = body.replace("<!-- Injected unknowns: unk_* -->", unk_lines)
+                else:
+                    body += f"\n\n## Unresolved Unknowns\n{unk_lines}\n"
+
+        if args.evidence or args.unknowns:
+            score = evaluate_rubric(body)
+            meta["score"] = {
+                "clarity": score.clarity,
+                "specificity": score.specificity,
+                "context": score.context,
+                "completeness": score.completeness,
+                "structure": score.structure,
+                "overall": score.overall,
+            }
+
         rendered = dump_frontmatter_markdown(meta, body)
         if args.stdout:
             print(rendered)
@@ -360,6 +481,8 @@ def main(argv: list[str] | None = None) -> int:
                 invariants=loaded.get("invariants", []),
                 failure_gates=loaded.get("failure_gates", []),
             )
+        else:
+            profile = RepoProfile(name=args.repo, path="")
 
         report = lint_prompt(
             text,
@@ -367,7 +490,35 @@ def main(argv: list[str] | None = None) -> int:
             framework=args.framework,
             prompt_name=args.target,
             strict=args.strict,
+            repos_root=repos_dir,
         )
+
+        if args.unknowns and profile and profile.name:
+            ledger = EvidenceLedger(repos_root=repos_dir)
+            open_unks = ledger.list_unknowns(profile.name, status="open")
+            for u in open_unks:
+                if u.unknown_id not in text:
+                    report.issues.append(
+                        LintIssue(
+                            severity="INFO",
+                            rule_id="INFO-UNREFERENCED-UNKNOWN",
+                            message=f"Repository has open unknown '{u.unknown_id}' ({u.question}) not referenced in prompt.",
+                            suggestion=f"Consider addressing or bounding unknown '{u.unknown_id}' in the prompt.",
+                        )
+                    )
+
+        if args.evidence and profile and profile.name:
+            ledger = EvidenceLedger(repos_root=repos_dir)
+            repo_evs = ledger.list_evidence(profile.name)
+            if not repo_evs:
+                report.issues.append(
+                    LintIssue(
+                        severity="INFO",
+                        rule_id="INFO-NO-EVIDENCE-RECORDED",
+                        message=f"No evidence records found for repo '{profile.name}'. Run 'prompt-eng harvest' to collect evidence.",
+                        suggestion=f"Run 'prompt-eng harvest <target> --repo {profile.name}' to capture evidence.",
+                    )
+                )
         if not report.issues:
             print(f"✓ Lint passed: No issues found for '{args.target}'")
             return 0
@@ -438,6 +589,118 @@ def main(argv: list[str] | None = None) -> int:
         }
         out_file.write_text(dump_frontmatter_markdown(meta, body), encoding="utf-8")
         print(f"✓ Saved engineered prompt to {out_file}")
+        return 0
+
+    if args.command == "harvest":
+        harvester = AppFeatureHarvester()
+        ledger = EvidenceLedger(repos_root=repos_dir)
+        repo_name = args.repo or "adhoc"
+
+        try:
+            if args.rea_bundle:
+                bundle = harvester.import_rea_bundle(args.rea_bundle, repo_name=repo_name)
+            elif args.target:
+                bundle = harvester.harvest_target(args.target, repo_name=repo_name)
+            else:
+                print("Error: Must provide target path or --rea-bundle", file=sys.stderr)
+                return 1
+        except Exception as e:  # noqa: BLE001
+            print(f"Error harvesting target: {e}", file=sys.stderr)
+            return 1
+
+        for r in bundle.records:
+            ledger.save_evidence(repo_name, r)
+        for u in bundle.unknowns:
+            ledger.add_unknown(
+                repo_name, question=u.question, domain=u.domain, hypothesis=u.hypothesis
+            )
+
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            import json
+
+            out_p.write_text(json.dumps(bundle.to_dict(), indent=2), encoding="utf-8")
+
+        if args.json:
+            import json
+
+            print(json.dumps(bundle.to_dict(), indent=2))
+            return 0
+
+        print(
+            f"✓ Harvested {len(bundle.records)} evidence records and {len(bundle.unknowns)} unknowns for '{repo_name}'"
+        )
+        for r in bundle.records:
+            print(f"  - [{r.evidence_id}] {r.facet}: {r.target_path}")
+        if bundle.unknowns:
+            print(f"  Open unknowns: {len(bundle.unknowns)}")
+        if args.out:
+            print(f"  Saved evidence bundle to {args.out}")
+        return 0
+
+    if args.command == "decompile":
+        decompiler = PromptDecompiler()
+        repo_name = args.repo or "adhoc"
+
+        if args.from_session:
+            try:
+                summary = SessionResolver.resolve_session(repo_name, session_id=args.session)
+            except Exception as e:  # noqa: BLE001
+                print(f"Error resolving session: {e}", file=sys.stderr)
+                return 1
+            result = decompiler.decompile_session(summary)
+            decompiled_body = result.get("adr_p_prompt", "")
+            default_fw = "adr-p"
+        else:
+            if not args.target:
+                print("Error: Must provide target text/file or --from-session", file=sys.stderr)
+                return 1
+            target_text = _read_file_or_str(args.target)
+            result = decompiler.decompile_output(target_text, repo_name=repo_name)
+            decompiled_body = result.get("candidate_prompt", "")
+            default_fw = "p-def"
+
+        fw = args.framework or default_fw
+
+        if args.scaffold:
+            prompt_slug = args.name or (
+                f"decompiled-{args.session}" if args.session else "decompiled-prompt"
+            )
+            target_dir = repos_dir / repo_name / "prompts"
+            target_dir.mkdir(parents=True, exist_ok=True)
+            slug = prompt_slug if prompt_slug.endswith(".md") else f"{prompt_slug}.md"
+            out_file = target_dir / slug
+
+            score = evaluate_rubric(decompiled_body)
+            meta = {
+                "name": prompt_slug,
+                "repo": repo_name,
+                "framework": fw,
+                "score": {
+                    "clarity": score.clarity,
+                    "specificity": score.specificity,
+                    "context": score.context,
+                    "completeness": score.completeness,
+                    "structure": score.structure,
+                    "overall": score.overall,
+                },
+            }
+            out_file.write_text(dump_frontmatter_markdown(meta, decompiled_body), encoding="utf-8")
+            print(f"✓ Saved decompiled {fw} prompt to {out_file}")
+            return 0
+
+        print(decompiled_body)
+        return 0
+
+    if args.command == "mcp":
+        if args.action == "setup":
+            info = setup_mcp_harnesses()
+            print(info["snippet"])
+            print(f"\n# {info['instructions']}")
+            return 0
+
+        run_mcp_server(repos_root=repos_dir)
         return 0
 
     return 0
