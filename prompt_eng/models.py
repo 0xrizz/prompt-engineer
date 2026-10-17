@@ -14,6 +14,25 @@ class StackInfo:
     package_manager: str = "unknown"
     test_framework: str = "unknown"
     linter: str = "unknown"
+    languages: list[str] = field(default_factory=list)
+    package_managers: list[str] = field(default_factory=list)
+    test_runners: list[str] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        if self.languages and self.language == "unknown":
+            self.language = self.languages[0]
+        elif self.language != "unknown" and not self.languages:
+            self.languages = [self.language]
+
+        if self.package_managers and self.package_manager == "unknown":
+            self.package_manager = self.package_managers[0]
+        elif self.package_manager != "unknown" and not self.package_managers:
+            self.package_managers = [self.package_manager]
+
+        if self.test_runners and self.test_framework == "unknown":
+            self.test_framework = self.test_runners[0]
+        elif self.test_framework != "unknown" and not self.test_runners:
+            self.test_runners = [self.test_framework]
 
 
 @dataclass
@@ -333,3 +352,12 @@ class LintReport:
     @property
     def has_warnings(self) -> bool:
         return any(i.severity == "WARNING" for i in self.issues)
+
+    def __iter__(self):
+        return iter(self.issues)
+
+    def __getitem__(self, index: int) -> LintIssue:
+        return self.issues[index]
+
+    def __len__(self) -> int:
+        return len(self.issues)

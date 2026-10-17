@@ -3,9 +3,20 @@
 from __future__ import annotations
 
 import re
+from enum import Enum
+from pathlib import Path
 
 from prompt_eng.models import LintIssue, LintReport, RepoProfile
 from prompt_eng.studio.scorer import evaluate_rubric
+
+
+class LintSeverity(str, Enum):
+    ERROR = "ERROR"
+    WARNING = "WARNING"
+    INFO = "INFO"
+
+
+LintResult = LintIssue
 
 
 def lint_prompt(
@@ -14,6 +25,7 @@ def lint_prompt(
     framework: str = "",
     prompt_name: str = "prompt",
     strict: bool = False,
+    repos_root: Path | str = "repos",
 ) -> LintReport:
     """Evaluate prompt against repository invariants, framework structure, and rubric thresholds."""
     if isinstance(prompt_name, bool):
@@ -271,6 +283,54 @@ def lint_prompt(
                 suggestion="Move secret or database access to a Server Component or Server Action ('use server') to prevent client-side credential exposure.",
             )
         )
+
+    # 3d. Unresolved unknowns check
+    if re.search(r"-\s*\[\s*\]\s*unk_", text, re.IGNORECASE) or "open unknowns" in text.lower():
+        issues.append(
+            LintIssue(
+                severity="WARNING",
+                rule_id="WARN-UNRESOLVED-UNKNOWNS",
+                message="Prompt references open unresolved unknowns. Ensure explicit fallback boundaries are defined.",
+                suggestion="Resolve open unknowns with evidence or define explicit fallback boundaries.",
+            )
+        )
+
+    # 3e. Untrusted target injection check
+    injection_patterns = [
+        r"ignore\s+(all\s+)?previous\s+instructions",
+        r"you\s+are\s+now\s+a",
+        r"system\s+override",
+        r"disregard\s+all\s+prior",
+    ]
+    for pat in injection_patterns:
+        if re.search(pat, text, re.IGNORECASE):
+            issues.append(
+                LintIssue(
+                    severity="WARNING",
+                    rule_id="WARN-UNTRUSTED-TARGET-INJECTION",
+                    message=f"Potential prompt injection pattern detected in prompt content: '{pat}'. Ensure target snippets are safely fenced.",
+                    suggestion="Sanitize or escape prompt injection sequences in target content.",
+                )
+            )
+            break
+
+    # 3f. Dangling evidence check
+    if profile and profile.name:
+        ev_matches = re.findall(r"\b(ev_[a-zA-Z0-9_]+)\b", text)
+        if ev_matches:
+            ev_dir = Path(repos_root) / profile.name / "evidence"
+            if ev_dir.exists():
+                for ev_id in sorted(set(ev_matches)):
+                    ev_file = ev_dir / f"{ev_id}.json"
+                    if not ev_file.exists():
+                        issues.append(
+                            LintIssue(
+                                severity="WARNING",
+                                rule_id="WARN-EVIDENCE-DANGLING",
+                                message=f"Prompt cites Evidence ID '{ev_id}' which does not exist in repo '{profile.name}' evidence ledger.",
+                                suggestion=f"Verify evidence ID '{ev_id}' or run 'prompt-eng harvest' to capture target evidence.",
+                            )
+                        )
 
     # 4. Rubric & Vague Language Checks (WARNING)
     vague_matches = [

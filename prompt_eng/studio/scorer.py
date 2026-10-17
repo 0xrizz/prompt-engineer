@@ -38,6 +38,11 @@ def evaluate_rubric(prompt_text: str) -> RubricScore:
     ):
         context += 3.0
 
+    has_evidence = bool(re.search(r"\bev_[a-zA-Z0-9_]+\b", text))
+    if has_evidence:
+        specificity = min(10.0, specificity + 2.0)
+        context = min(10.0, context + 1.0)
+
     # Completeness scoring
     completeness = 5.0
     if any(

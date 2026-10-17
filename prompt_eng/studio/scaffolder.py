@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Self
 
 from prompt_eng.models import RepoProfile
 from prompt_eng.studio.scorer import evaluate_rubric
@@ -17,16 +17,85 @@ CANONICAL_FRAMEWORK_MAP: dict[str, str] = {
     "COSTAR": "CO-STAR",
     "METAPROMPTING": "META-PROMPTING",
     "MED-PROMPT": "MEDPROMPT",
+    "EVIDENCE-LED": "EFRE",
+    "EFRE": "EFRE",
+    "ADRP": "ADR-P",
+    "ADR-P": "ADR-P",
+    "PDEF": "P-DEF",
+    "P-DEF": "P-DEF",
 }
 
 
+class ScaffoldResult(str):
+    meta: dict[str, Any]
+    body: str
+
+    def __new__(cls, meta: dict[str, Any], body: str) -> Self:
+        instance = super().__new__(cls, body)
+        instance.meta = meta
+        instance.body = body
+        return instance
+
+    def __iter__(self):
+        yield self.meta
+        yield self.body
+
+    def __getitem__(self, item: Any) -> Any:
+        if item == 0:
+            return self.meta
+        if item == 1:
+            return self.body
+        return super().__getitem__(item)
+
+
+def _format_stack_summary(stack: Any) -> str:
+    if not stack:
+        return "Toolchain: Standard environment"
+    langs = (
+        ", ".join(stack.languages)
+        if getattr(stack, "languages", None)
+        else getattr(stack, "language", "")
+    )
+    pms = (
+        ", ".join(stack.package_managers)
+        if getattr(stack, "package_managers", None)
+        else getattr(stack, "package_manager", "")
+    )
+    runners = (
+        ", ".join(stack.test_runners)
+        if getattr(stack, "test_runners", None)
+        else getattr(stack, "test_framework", "")
+    )
+    parts = []
+    if langs and langs != "unknown":
+        parts.append(f"Language: {langs}")
+    if pms and pms != "unknown":
+        parts.append(f"Package Manager: {pms}")
+    if runners and runners != "unknown":
+        parts.append(f"Test Runner: {runners}")
+    return " | ".join(parts) if parts else "Toolchain: Standard environment"
+
+
+def _format_invariants_list(invariants: list[str] | None) -> str:
+    if not invariants:
+        return "- Strictly follow repository coding conventions and test-first discipline."
+    return "\n".join(f"- {inv}" for inv in invariants)
+
+
 def scaffold_prompt(
-    profile: RepoProfile | None,
-    repo_name: str,
-    prompt_name: str,
+    profile: RepoProfile | None = None,
+    repo_name: str | None = None,
+    prompt_name: str | None = None,
     framework: str = "RISEN",
-) -> tuple[dict[str, Any], str]:
+    *,
+    name: str | None = None,
+) -> ScaffoldResult:
     """Generate structured prompt markdown with frontmatter pre-populated with repo context."""
+    if repo_name is None:
+        repo_name = profile.name if profile and profile.name else "adhoc"
+    if prompt_name is None:
+        prompt_name = name or "prompt"
+
     raw_fw = framework.upper().replace("_", "-")
     fw = CANONICAL_FRAMEWORK_MAP.get(raw_fw, raw_fw)
     lang = profile.stack.language if profile and profile.stack else "Software"
@@ -265,6 +334,72 @@ Implement secure server action `{prompt_name}` in `{repo_name}` ({lang}) followi
 - Run `{test_cmd}` to verify boundary security tests.
 {invariants_text}
 """
+    elif fw in ("EFRE", "EVIDENCE-LED"):
+        repo_display = profile.name if profile and profile.name else repo_name
+        stack_val = profile.stack if profile else None
+        inv_val = profile.invariants if profile else None
+        body = f"""## Role & Target Feature
+You are a Reverse Engineering & Architecture Specialist analyzing `{repo_display}`.
+Target Feature: {prompt_name} (Grounded with verified Evidence IDs).
+
+## Observed AST & Interfaces
+{_format_stack_summary(stack_val)}
+Reference interfaces and data contracts:
+<!-- Injected from evidence ledger: ev_* -->
+
+## Behavioral Contracts & Invariants
+{_format_invariants_list(inv_val)}
+
+## Unresolved Unknowns & Boundaries
+Ensure implementation isolates unverified assumptions:
+<!-- Injected unknowns: unk_* -->
+
+## Output Expectation
+Deliver clean, production-ready implementation passing all local unit tests without regression."""
+    elif fw in ("ADR-P", "ADRP"):
+        repo_display = profile.name if profile and profile.name else repo_name
+        stack_val = profile.stack if profile else None
+        inv_val = profile.invariants if profile else None
+        test_toolchain = (
+            profile.stack.test_runners[0]
+            if (profile and profile.stack and profile.stack.test_runners)
+            else (
+                profile.stack.test_framework
+                if (profile and profile.stack and profile.stack.test_framework)
+                else "native runner"
+            )
+        )
+        body = f"""## Role & Reconstructed Goal
+You are an Autonomous Specialist operating in `{repo_display}`.
+Primary Mission: {prompt_name}
+
+## Proven Tool Invariants & Trajectory
+{_format_stack_summary(stack_val)}
+Test Toolchain: {test_toolchain}
+
+## Invariant Guardrails
+{_format_invariants_list(inv_val)}
+
+## Failure Gate & Recovery Policy
+If tests fail, diagnose systematically before applying minimal fixes.
+
+## Output Expectation
+Deliver verified patch satisfying repository invariants."""
+    elif fw in ("P-DEF", "PDEF"):
+        repo_display = profile.name if profile and profile.name else repo_name
+        inv_val = profile.invariants if profile else None
+        body = f"""## Persona & Decompiled Mandate
+You are an Expert Specialist reconstructed from target output behavior in `{repo_display}`.
+
+## Implicit Invariants & Cognitive Ladder
+{_format_invariants_list(inv_val)}
+
+## Execution Steps
+1. Analyze target contracts and interfaces.
+2. Apply minimal changes strictly adhering to observed schemas.
+
+## Output Format
+Emit concise, clean output with zero conversational scaffolding."""
     else:  # Fallback to general structured prompt
         body = f"""## Role & Context
 Operating within `{repo_name}` ({lang}).
@@ -291,4 +426,4 @@ Complete `{prompt_name}` following strict TDD discipline.
             "overall": score.overall,
         },
     }
-    return meta, body
+    return ScaffoldResult(meta, body)
