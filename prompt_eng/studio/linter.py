@@ -234,7 +234,7 @@ def lint_prompt(
         )
         has_tail_anchor = bool(
             re.search(
-                r"(##[^\n]*(expectation|output|response|verify|verification|steps|narrowing|format|criteria)|\b(return|must return)\b)",
+                r"(##[^\n]*(expectation|output|response|verify|verification|steps|narrowing|format|criteria|kriteria|hasil|keluaran|ekspektasi|verifikasi)|\b(return|must return)\b)",
                 text,
                 re.IGNORECASE | re.MULTILINE,
             )

@@ -68,15 +68,23 @@ class SessionResolver:
             )
             # Filter sessions matching target repo in transcript content or Cwd
             if repo_name:
-                for s in sessions[:30]:  # check top 30 recent sessions
+                matching_candidates: list[Path] = []
+                for s in sessions[:100]:  # check top 100 recent sessions
                     try:
                         # inspect first 50 lines for repo footprint
                         with open(s, "r", encoding="utf-8", errors="replace") as f:
-                            sample = "".join(f.readline() for _ in range(50))
+                            first_line = f.readline()
+                            sample = first_line + "".join(f.readline() for _ in range(49))
                         if f"/dev/{repo_name}" in sample or f'"{repo_name}"' in sample:
-                            return "antigravity", s
+                            # Prioritize interactive user sessions (step 0 has USER_INPUT or USER_EXPLICIT)
+                            # rather than background subagents (SYSTEM_MESSAGE)
+                            if '"USER_INPUT"' in first_line or '"USER_EXPLICIT"' in first_line:
+                                return "antigravity", s
+                            matching_candidates.append(s)
                     except (OSError, ValueError):  # fmt: skip
                         continue
+                if matching_candidates:
+                    return "antigravity", matching_candidates[0]
 
         # 3. Check Claude projects directory
         claude_projects = Path.home() / ".claude" / "projects"

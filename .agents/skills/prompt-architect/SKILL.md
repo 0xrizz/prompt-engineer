@@ -20,6 +20,26 @@ When running within an Agent CLI harness, leverage native tools instead of relyi
 - **Antigravity CLI (`agy`)**: Read `references/harnesses/antigravity.md` for tool mappings (`view_file`, `ask_question`, `write_to_file`, `invoke_subagent`).
 - **Claude Code**: Read `references/harnesses/claude-code.md` for tool mappings (`View`, `AskFollowupQuestion`, `Write`).
 
+### The Tooling Triad (Dynamic & Agnostic)
+
+When engineering prompts for any executing agent, differentiate between three distinct layers of tooling:
+
+1. **Harness Native Tools**: Primitives owned natively by the executing AI harness (`view_file`/`read_file`, `write_to_file`/`Write`, `edit_file`/`Edit`, `run_command`/`Bash`, `ask_question`/`AskFollowupQuestion`, `invoke_subagent`). Prompts must adapt their tool call instructions to match the target harness's native idioms and execution lifecycle (e.g. reactive wakeup vs. polling).
+2. **Harness Custom Tools**: Capabilities added on top of the harness—including mounted **MCP Servers** (e.g. `context7` for live library docs, scraping MCPs, database tools), **Agent Skills** (global `~/.gemini/config/skills/` or project `.agents/skills/`), and **Plugins**. Prompts should explicitly instruct agents when and how to invoke relevant custom tools.
+3. **Target Local Tooling**: Deterministic build scripts, linters, domain validators, CLI utilities, and test runners residing in the target codebase itself (e.g. `package.json` scripts, `pytest`, `cargo test`, `scripts/sdd_validator`).
+
+Do **not** hardcode static tool lists into prompts or guidelines; dynamically discover active capabilities in the target repo and executing harness, align them with the user during pre-authoring, and inject explicit instructions into the generated prompt.
+
+---
+
+## Post-Execution Review Protocol
+
+When a user returns after executing an engineered prompt (*"prompt sudah dieksekusi oleh agent, tolong review berdasarkan transcript sesi dan history commit git"*), follow this three-seam review procedure:
+
+1. **VCS Evidence**: Inspect recent git commits and diffs in the target repo (`git -C <target> log -n 5 --stat`).
+2. **Automated Verification Evidence**: Run or inspect target-native verification commands (unit/integration test suites, domain validators, linters, or typecheckers as declared in the target repo's profile).
+3. **Primary Session Evidence**: Inspect the executing session transcript, filtering specifically for the primary interactive agent session rather than isolated background subagent logs. Evaluate whether the agent complied with all non-negotiable prompt invariants.
+
 ---
 
 ## Core Process
@@ -205,6 +225,13 @@ One-line per framework (load `references/frameworks/` for full detail):
 
 Ask targeted questions (3-5 at a time) based on identified gaps. 
 * **Interactive Tool Probing**: When running in Antigravity (`agy`), use the `ask_question` tool with structured options or write-in prompts instead of plain unstructured chat text. In Claude Code, use `AskFollowupQuestion`.
+
+#### Universal Pre-Authoring Inquiries (Always Consider)
+- **Tooling Triad**: Which executing harness (Antigravity, Claude Code, OpenCode) will execute this prompt? Which Harness Custom tools (MCP servers like `context7` or scrapers, global/local agent skills) and Target Local scripts (linters, validators, test suites) must the executing agent be instructed to use?
+- **Scope & Remediation**: Does this prompt govern greenfield forward tasks, or does it remediate previously executed sprints/work following specification or architectural remodeling?
+- **Domain Language & Anti-Slop**: What canonical personas, ubiquitous domain models, and lifecycle states from the target architecture must be strictly enforced (and which generic placeholders must be banned)?
+
+#### Framework-Specific Probing
 
 **For CO-STAR**: Provide the material this is built from if any, the situation and constraints behind it, who the audience is and what you want them to do, the tone and style to write in, the output format and length?
 **For RISEN**: Provide the material the procedure runs on if any, the expertise and methodology to adopt, the steps in order, what must be true when it is done, what is out of scope or must not happen?

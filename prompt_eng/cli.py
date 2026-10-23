@@ -18,6 +18,7 @@ from prompt_eng.models import (
     StackInfo,
     dump_frontmatter_markdown,
     load_yaml_simple,
+    parse_frontmatter_markdown,
 )
 from prompt_eng.scanner import (
     save_repository_profile,
@@ -571,7 +572,8 @@ def main(argv: list[str] | None = None, repos_dir: Path | str | None = None) -> 
         slug = args.name if args.name.endswith(".md") else f"{args.name}.md"
         out_file = target_dir / slug
 
-        score = evaluate_rubric(body)
+        existing_meta, clean_body = parse_frontmatter_markdown(body)
+        score = evaluate_rubric(clean_body)
         meta = {
             "name": args.name,
             "repo": args.repo,
@@ -585,7 +587,11 @@ def main(argv: list[str] | None = None, repos_dir: Path | str | None = None) -> 
                 "overall": score.overall,
             },
         }
-        out_file.write_text(dump_frontmatter_markdown(meta, body), encoding="utf-8")
+        for k, v in existing_meta.items():
+            if k not in meta:
+                meta[k] = v
+
+        out_file.write_text(dump_frontmatter_markdown(meta, clean_body), encoding="utf-8")
         print(f"✓ Saved engineered prompt to {out_file}")
         return 0
 
