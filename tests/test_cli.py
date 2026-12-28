@@ -394,6 +394,12 @@ class TestCLI(unittest.TestCase):
         finally:
             Path(f_path).unlink()
 
+    def test_default_repos_root_uses_workspace_parent(self):
+        from prompt_eng.cli import _default_repos_root
+
+        expected = str(Path(__file__).resolve().parents[2])
+        self.assertEqual(_default_repos_root(), expected)
+
 
 if __name__ == "__main__":
     unittest.main()

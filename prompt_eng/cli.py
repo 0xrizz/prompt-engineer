@@ -92,6 +92,13 @@ def _normalize_framework(val: str) -> str:
     return _ALIAS_MAP.get(cleaned, cleaned)
 
 
+def _default_repos_root() -> str:
+    candidate = Path(__file__).resolve().parents[2]
+    if candidate.is_dir():
+        return str(candidate)
+    return "/home/rizz/dev"
+
+
 def main(argv: list[str] | None = None, repos_dir: Path | str | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="prompt-eng",
@@ -106,7 +113,7 @@ def main(argv: list[str] | None = None, repos_dir: Path | str | None = None) -> 
 
     # scan command
     p_scan = subparsers.add_parser(
-        "scan", help="Scan /home/rizz/dev/* repositories and generate profiles"
+        "scan", help="Scan sibling repositories in the workspace root and generate profiles"
     )
     p_scan.add_argument(
         "target",
@@ -120,7 +127,9 @@ def main(argv: list[str] | None = None, repos_dir: Path | str | None = None) -> 
         help="Specific repository name or path to scan",
     )
     p_scan.add_argument(
-        "--root", default="/home/rizz/dev", help="Root directory containing target repos"
+        "--root",
+        default=_default_repos_root(),
+        help="Root directory containing target repos (default: workspace parent dir)",
     )
     p_scan.add_argument(
         "--output", default=None, help="Output directory to store repo profiles (default: repos/)"
